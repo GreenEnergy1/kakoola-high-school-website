@@ -80,6 +80,8 @@
 @media(max-width:600px){.kh-journal .kj-wrap{width:calc(100% - 30px)}.kh-journal .kj-hero{padding:64px 0 56px}.kh-journal .kj-hero p{font-size:15px}.kh-journal .kj-hero-bottom{align-items:flex-start;flex-direction:column}.kh-journal .kj-content{padding-top:38px}.kh-journal .kj-feature-image{min-height:230px}.kh-journal .kj-grid{grid-template-columns:1fr}.kh-journal .kj-card-art{min-height:165px}.kh-journal .kj-toolbar{margin-top:42px}.kh-journal .kj-bottom-note{align-items:flex-start;flex-direction:column;padding:24px}.kh-journal .kj-section-head{align-items:flex-start;flex-direction:column}}
 
 .kh-journal .kj-hero .kj-hero-inner{max-width:1180px}.kh-journal .kj-hero h1{font-size:clamp(32px,4vw,46px);margin:0;color:var(--kh-navy)}.kh-journal .kj-hero{background:#fff!important;border-bottom:1px solid #e7eaf0}.kh-journal .kj-hero:before,.kh-journal .kj-hero:after{display:none!important}.kh-journal .kj-hero p,.kh-journal .kj-hero-bottom,.kh-journal .kj-eyebrow{display:none!important}
+
+.kh-journal .kj-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:30px;align-items:start}.kh-journal .kj-primary{min-width:0}.kh-journal .kj-sidebar{display:grid;gap:18px}.kh-journal .kj-sidebox{padding:22px;background:#fff;border:1px solid var(--kh-line);border-radius:12px}.kh-journal .kj-sidebox h3{margin:0 0 16px;color:var(--kh-navy);font-size:17px}.kh-journal .kj-sidebox ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.kh-journal .kj-sidebox li{padding-bottom:12px;border-bottom:1px solid var(--kh-line)}.kh-journal .kj-sidebox li:last-child{padding:0;border:0}.kh-journal .kj-sidebox a{color:#53617a;text-decoration:none;font-size:13px;line-height:1.5}.kh-journal .kj-sidebox a:hover{color:var(--kh-red)}.kh-journal .kj-side-date{display:block;margin-top:4px;color:#929bad;font-size:11px}@media(max-width:900px){.kh-journal .kj-layout{grid-template-columns:1fr}.kh-journal .kj-sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.kh-journal .kj-sidebar{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="sw-body">
@@ -89,7 +91,7 @@
     <div class="kj-wrap">
       <div class="kj-hero-inner"><h1>Blog</h1></div></div></section>
   <div class="kj-wrap kj-content">
-    <div class="kj-section-head">
+    <div class="kj-layout"><div class="kj-primary"><div class="kj-section-head">
       <div><div class="kj-overline">In the spotlight</div><h2>Our latest highlight</h2></div>
     </div>
     <article class="kj-feature">
@@ -163,7 +165,7 @@
         </div>
       </article>
     </div>
-    <div class="kj-bottom-note">
+    </div><aside class="kj-sidebar"><section class="kj-sidebox"><h3>Latest posts</h3><ul><li><a href="blog-post.html">The UACE Results 2025<span class="kj-side-date">8 April 2026</span></a></li><li><a href="blog-post.html">UCE Results 2025<span class="kj-side-date">16 February 2026</span></a></li><li><a href="blog-post.html">Reporting for Term One 2026<span class="kj-side-date">22 January 2026</span></a></li><li><a href="blog-post.html">The Honoured Visitors<span class="kj-side-date">13 July 2025</span></a></li></ul></section><section class="kj-sidebox"><h3>Categories</h3><ul><li><a href="#academics">Academics</a></li><li><a href="#community">Community</a></li><li><a href="#school-life">School life</a></li><li><a href="#latest-stories">Co-curricular</a></li></ul></section><section class="kj-sidebox"><h3>Archives</h3><ul><li><a href="#latest-stories">2026</a></li><li><a href="#latest-stories">2025</a></li></ul></section></aside></div><div class="kj-bottom-note">
       <div><strong>Have a story to share?</strong><p>Get in touch with the school office to share news, achievements or moments from the Kakoola community.</p></div>
       <a href="contact.html">Contact the school</a>
     </div>
