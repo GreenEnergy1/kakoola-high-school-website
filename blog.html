@@ -21,20 +21,20 @@
 .kh-journal{--kh-navy:#172c70;--kh-blue:#24458c;--kh-red:#d92732;--kh-gold:#e9b943;--kh-ink:#18233d;--kh-muted:#73809a;--kh-line:#e7eaf0;--kh-paper:#f7f8fa;background:var(--kh-paper);color:var(--kh-ink);padding-bottom:88px}
 .kh-journal *{box-sizing:border-box}
 .kh-journal .kj-wrap{width:min(1180px,calc(100% - 44px));margin:0 auto}
-.kh-journal .kj-hero{position:relative;overflow:hidden;padding:86px 0 78px;background:var(--kh-navy);color:#fff}
-.kh-journal .kj-hero:before,.kh-journal .kj-hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
+.kh-journal .kj-hero{position:relative;overflow:hidden;padding:46px 0 40px;background:#fff;color:var(--kh-navy);border-bottom:1px solid var(--kh-line)}
+.kh-journal .kj-hero:before,.kh-journal .kj-hero:after{display:none}
 .kh-journal .kj-hero:before{width:520px;height:520px;right:-110px;top:-300px}
 .kh-journal .kj-hero:after{width:360px;height:360px;right:10px;top:-210px}
-.kh-journal .kj-hero-inner{position:relative;z-index:1;max-width:760px}
-.kh-journal .kj-eyebrow{display:flex;align-items:center;gap:10px;color:#f1cb67;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.kh-journal .kj-hero-inner{position:relative;z-index:1;max-width:1180px}
+.kh-journal .kj-eyebrow{display:none}
 .kh-journal .kj-eyebrow:before{content:"";width:28px;height:2px;background:var(--kh-red)}
-.kh-journal .kj-hero h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-.055em;margin:22px 0 18px;color:#fff;font-weight:800}
-.kh-journal .kj-hero p{max-width:590px;margin:0;color:rgba(255,255,255,.76);font-size:17px;line-height:1.8}
-.kh-journal .kj-hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:38px}
+.kh-journal .kj-hero h1{font-size:clamp(32px,4vw,46px);line-height:1.1;letter-spacing:-.035em;margin:0;color:var(--kh-navy);font-weight:800}
+.kh-journal .kj-hero p{display:none}
+.kh-journal .kj-hero-bottom{display:none}
 .kh-journal .kj-hero-note{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 .kh-journal .kj-hero-link{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-size:13px;font-weight:750}
 .kh-journal .kj-hero-link span{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.35);border-radius:50%;font-size:18px}
-.kh-journal .kj-content{padding-top:62px}
+.kh-journal .kj-content{padding-top:42px}
 .kh-journal .kj-section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}
 .kh-journal .kj-section-head h2{margin:7px 0 0;color:var(--kh-navy);font-size:clamp(25px,3vw,34px);letter-spacing:-.035em}
 .kh-journal .kj-overline{color:var(--kh-red);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
@@ -54,7 +54,7 @@
 .kh-journal .kj-categories{display:flex;flex-wrap:wrap;gap:8px}
 .kh-journal .kj-categories a{padding:9px 13px;border:1px solid #e0e5ef;border-radius:30px;background:#fff;color:#69758b;text-decoration:none;font-size:11px;font-weight:700;transition:.2s}
 .kh-journal .kj-categories a:hover,.kh-journal .kj-categories a:first-child{background:var(--kh-navy);border-color:var(--kh-navy);color:#fff}
-.kh-journal .kj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.kh-journal .kj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .kh-journal .kj-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--kh-line);border-radius:14px;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .kh-journal .kj-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(23,44,112,.09)}
 .kh-journal .kj-card-art{position:relative;display:flex;align-items:flex-end;min-height:185px;padding:20px;overflow:hidden;background:linear-gradient(135deg,#172c70,#31549a);color:#fff}
@@ -78,6 +78,8 @@
 .kh-journal .kj-bottom-note a{flex-shrink:0;padding:13px 18px;border-radius:5px;background:var(--kh-red);color:#fff;text-decoration:none;font-size:12px;font-weight:800}
 @media(max-width:900px){.kh-journal .kj-feature{grid-template-columns:1fr}.kh-journal .kj-feature-image{min-height:300px}.kh-journal .kj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kh-journal .kj-toolbar{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.kh-journal .kj-wrap{width:calc(100% - 30px)}.kh-journal .kj-hero{padding:64px 0 56px}.kh-journal .kj-hero p{font-size:15px}.kh-journal .kj-hero-bottom{align-items:flex-start;flex-direction:column}.kh-journal .kj-content{padding-top:38px}.kh-journal .kj-feature-image{min-height:230px}.kh-journal .kj-grid{grid-template-columns:1fr}.kh-journal .kj-card-art{min-height:165px}.kh-journal .kj-toolbar{margin-top:42px}.kh-journal .kj-bottom-note{align-items:flex-start;flex-direction:column;padding:24px}.kh-journal .kj-section-head{align-items:flex-start;flex-direction:column}}
+
+.kh-journal .kj-hero .kj-hero-inner{max-width:1180px}.kh-journal .kj-hero h1{font-size:clamp(32px,4vw,46px);margin:0;color:var(--kh-navy)}.kh-journal .kj-hero{background:#fff!important;border-bottom:1px solid #e7eaf0}.kh-journal .kj-hero:before,.kh-journal .kj-hero:after{display:none!important}.kh-journal .kj-hero p,.kh-journal .kj-hero-bottom,.kh-journal .kj-eyebrow{display:none!important}
 </style>
 </head>
 <body class="sw-body">
@@ -85,17 +87,7 @@
 <div class="kh-journal">
   <section class="kj-hero">
     <div class="kj-wrap">
-      <div class="kj-hero-inner">
-        <div class="kj-eyebrow">The Kakoola Journal</div>
-        <h1>Stories from<br>our school.</h1>
-        <p>News, achievements and moments that make up life at Kakoola High School. Discover what our learners and school community have been up to.</p>
-        <div class="kj-hero-bottom">
-          <span class="kj-hero-note">Learning · Community · Achievement</span>
-          <a class="kj-hero-link" href="#latest-stories">Explore the stories <span>↓</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
+      <div class="kj-hero-inner"><h1>Blog</h1></div></div></section>
   <div class="kj-wrap kj-content">
     <div class="kj-section-head">
       <div><div class="kj-overline">In the spotlight</div><h2>Our latest highlight</h2></div>
