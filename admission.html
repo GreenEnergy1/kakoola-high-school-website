@@ -17,236 +17,92 @@
 <script>document.documentElement.className+=' sw-js';setTimeout(function(){if(!window.SW_READY)document.documentElement.className+=' sw-noanim'},2500)</script>
 </head>
 <body class="sw-body">
-<header class="sw-header x-header sw-h-left sw-sticky sw-transparent sw-h-light sw-h-border"><div class="sw-container sw-header-inner"><a class="sw-logo" href="index.html" aria-label="Home"><span class="sw-logo-text">Kakoola High School</span></a><nav class="sw-nav" aria-label="Main"><ul><li><a class="" href="index.html">Home</a></li><li><a class="" href="about.html">About</a></li><li><a class="" href="gallery.html">Gallery</a></li><li><a class="" href="blog.html">Blog</a></li><li><a class="" href="team.html">Our Team</a></li><li><a class="" href="co-curiculars.html">Co Curricular </a></li></ul><div class="sw-nav-cta"><a class="sw-btn sw-btn-primary sw-btn-sm" href="contact.html"><span>Get in touch</span></a></div></nav><div class="sw-header-actions"><a class="sw-btn sw-btn-primary sw-btn-sm" href="contact.html"><span>Get in touch</span></a><button class="sw-burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div></div></header><main class="sw-main"><section class="sw-section x-s8pw5d2rvs sw-bg-image sw-on-dark sw-first" style="background-image:url('assets/img-6961.webp')"><div class="sw-container sw-w-normal"><div class="sw-row x-rlexx4arvs sw-gap-md sw-va-start"><div class="sw-col x-c1ptlwtrvs"><div class="sw-el sw-e-heading x-e3wm410rvs" data-anim="fade-up"><h1 class="sw-h sw-h1">Application</h1></div></div></div></div></section><section class="sw-section x-svtebnyean sw-bg-none"><div class="sw-container sw-w-normal"><div class="sw-row x-rcsukzbean sw-gap-md sw-va-start"><div class="sw-col x-c0c9jqeean"><div class="sw-el sw-e-heading x-erb08hsean"><h2 class="sw-h sw-h2">Requirements</h2></div></div></div><div class="sw-row x-rhc4tk91yf sw-gap-md sw-va-start"><div class="sw-col x-colae0f1yf"><div class="sw-el sw-e-list x-e9vk18c1yf"><ul class="sw-list"><li><span class="sw-li-ic"><svg class="ic " xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>A pass slip or recommendation from your former school</span></li><li><span class="sw-li-ic"><svg class="ic " xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>National ID photocopy of atleast one parent</span></li><li><span class="sw-li-ic"><svg class="ic " xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>A ream of ruled papers form S.2 and S.3 students</span></li><li><span class="sw-li-ic"><svg class="ic " xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>A ream of photocopying papers form S.1 and S.5 students</span></li><li><span class="sw-li-ic"><svg class="ic " xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>A scrubbing brush for boys</span></li><li><span class="sw-li-ic"><svg class="ic " xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>A squeezer plus a 750ml bottle of jik for girls</span></li></ul></div></div></div></div></section><section class="sw-section x-spqrfrce74 sw-bg-none"><div class="sw-container sw-w-normal"><div class="sw-row x-r1z9m3z7yu sw-gap-md sw-va-start"><div class="sw-col x-c0o6wsy7yu"><div class="sw-el sw-e-heading x-ewrn4xx7yu"><h2 class="sw-h sw-h2">Form</h2></div></div></div><div class="sw-row x-rfhhsiva sw-gap-md sw-va-start"><div class="sw-col x-c5dpg7gg"><div class="sw-el sw-e-html x-ei0meute74">
-<form id="admissionForm" enctype="multipart/form-data">
-
-  <div class="form-grid">
-
-    <div class="field">
-      <label>First Name *</label>
-      <input type="text" name="first_name" required>
-    </div>
-
-    <div class="field">
-      <label>Last Name *</label>
-      <input type="text" name="last_name" required>
-    </div>
-
-    <div class="field">
-      <label>Gender *</label>
-      <select name="gender" required>
-        <option value="">Select Gender</option>
-        <option>Male</option>
-        <option>Female</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>Date of Birth *</label>
-      <input type="date" name="date_of_birth" required>
-    </div>
-
-    <div class="field">
-      <label>Nationality *</label>
-      <select name="nationality" id="nationality" required>
-        <option value="">Select Nationality</option>
-        <option>Ugandan</option>
-        <option>Kenyan</option>
-        <option>Tanzanian</option>
-        <option>Rwandan</option>
-        <option>South Sudanese</option>
-        <option>Burundian</option>
-        <option>Congolese</option>
-        <option>Other</option>
-      </select>
-    </div>
-
-    <div class="field hidden" id="otherNationalityField">
-      <label>Specify Nationality</label>
-      <input type="text" name="other_nationality">
-    </div>
-
-    <div class="field">
-      <label>Select Section *</label>
-      <select name="section" required>
-        <option value="">Select Section</option>
-        <option>Boarding</option>
-        <option>Day</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>Apply for Class *</label>
-      <select name="class" required>
-        <option value="">Select Class</option>
-        <option>S1</option>
-        <option>S2</option>
-        <option>S3</option>
-        <option>S5</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>Guardian Name *</label>
-      <input type="text" name="guardian_name" required>
-    </div>
-
-    <div class="field">
-      <label>Guardian Contact No. *</label>
-      <input type="tel" name="guardian_contact" required>
-    </div>
-
-    <div class="field">
-      <label>Guardian Contact No. 2</label>
-      <input type="tel" name="guardian_contact_2">
-    </div>
-
-    <div class="field">
-      <label>PLE Results</label>
-      <input type="text" name="ple_results" placeholder="Enter PLE results">
-    </div>
-
-    <div class="field full">
-      <label>Upload Previous Report Card</label>
-      <input type="file" name="report_card"
-             accept=".pdf,.jpg,.jpeg,.png">
-    </div>
-
-    <div class="field full">
-      <label>How did you get to know about Kakoola High School? *</label>
-      <select name="referral_source" required>
-        <option value="">Select</option>
-        <option>Friend or Relative</option>
-        <option>Parent or Guardian</option>
-        <option>Former Student</option>
-        <option>Primary School</option>
-        <option>Social Media</option>
-        <option>School Website</option>
-        <option>Advertisement</option>
-        <option>Other</option>
-      </select>
-    </div>
-
-    <div class="field full">
-      <label>Do you have a relative in the school? *</label>
-      <select name="has_relative" id="hasRelative" required>
-        <option value="">Select</option>
-        <option value="Yes">Yes</option>
-        <option value="No">No</option>
-      </select>
-    </div>
-
-    <div class="field full hidden" id="relativeField">
-      <label>Relative's Name and Class</label>
-      <input type="text" name="relative_details"
-             id="relativeDetails"
-             placeholder="Name and class">
-    </div>
-
+<header class="sw-header x-header sw-h-left sw-sticky sw-transparent sw-h-light sw-h-border"><div class="sw-container sw-header-inner"><a class="sw-logo" href="index.html" aria-label="Home"><span class="sw-logo-text">Kakoola High School</span></a><nav class="sw-nav" aria-label="Main"><ul><li><a class="" href="index.html">Home</a></li><li><a class="" href="about.html">About</a></li><li><a class="" href="gallery.html">Gallery</a></li><li><a class="" href="blog.html">Blog</a></li><li><a class="" href="team.html">Our Team</a></li><li><a class="" href="co-curiculars.html">Co Curricular </a></li></ul><div class="sw-nav-cta"><a class="sw-btn sw-btn-primary sw-btn-sm" href="contact.html"><span>Get in touch</span></a></div></nav><div class="sw-header-actions"><a class="sw-btn sw-btn-primary sw-btn-sm" href="contact.html"><span>Get in touch</span></a><button class="sw-burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div></div></header><main class="sw-main"><section class="sw-section x-s8pw5d2rvs sw-bg-image sw-on-dark sw-first" style="background-image:url('assets/img-6961.webp')"><div class="sw-container sw-w-normal"><div class="sw-row x-rlexx4arvs sw-gap-md sw-va-start"><div class="sw-col x-c1ptlwtrvs"><div class="sw-el sw-e-heading x-e3wm410rvs" data-anim="fade-up"><h1 class="sw-h sw-h1">Application</h1></div></div></div></div></section><section class="sw-section x-svtebnyean sw-bg-none"><div class="sw-container sw-w-normal"><div class="sw-row x-rcsukzbean sw-gap-md sw-va-start"><div class="sw-col x-c0c9jqeean"><div class="sw-el sw-e-heading x-erb08hsean"><h2 class="sw-h sw-h2">Requirements</h2></div></div></div><div class="sw-row x-rhc4tk91yf sw-gap-md sw-va-start"><div class="sw-col x-colae0f1yf"><div class="sw-el sw-e-list x-e9vk18c1yf"><ul class="sw-list"><li><span class="sw-li-ic"><svg class="ic " xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>A pass slip or recommendation from your former school</span></li><li><span class="sw-li-ic"><svg class="ic " xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>National ID photocopy of atleast one parent</span></li><li><span class="sw-li-ic"><svg class="ic " xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>A ream of ruled papers form S.2 and S.3 students</span></li><li><span class="sw-li-ic"><svg class="ic " xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>A ream of photocopying papers form S.1 and S.5 students</span></li><li><span class="sw-li-ic"><svg class="ic " xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>A scrubbing brush for boys</span></li><li><span class="sw-li-ic"><svg class="ic " xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>A squeezer plus a 750ml bottle of jik for girls</span></li></ul></div></div></div></div></section><section class="sw-section admission-section sw-bg-surface">
+<div class="sw-container sw-w-normal">
+  <div class="admission-heading">
+    <span class="admission-eyebrow">KAKOOLA HIGH SCHOOL · ADMISSIONS</span>
+    <h2 class="sw-h sw-h2">Start your application</h2>
+    <p>Complete the student and guardian details below. Fields marked with an asterisk are required.</p>
   </div>
+  <div class="admission-layout">
+    <aside class="admission-intro">
+      <div class="admission-intro-mark">K</div>
+      <h3>Your next chapter starts here.</h3>
+      <p>We look forward to welcoming you to Kakoola High School. Use this form to prepare the information needed for an application.</p>
+      <div class="admission-note">
+        <strong>Before you begin</strong>
+        <p>Have the student's details, guardian contact information and previous school report card ready.</p>
+      </div>
+      <p class="admission-small">This is a preview form. Online submission is not yet available.</p>
+    </aside>
 
-  <button type="submit" class="submit-btn">
-    Submit Application
-  </button>
+    <div class="admission-card">
+      <form id="admissionForm" class="sw-form" enctype="multipart/form-data">
+        <div class="admission-form-heading">
+          <div><span class="admission-step">01 / STUDENT DETAILS</span><h3>About the student</h3></div>
+        </div>
+        <div class="sw-form-grid">
+          <div class="sw-field sw-half"><label for="firstName">First name <span class="sw-req">*</span></label><input id="firstName" type="text" name="first_name" autocomplete="given-name" required></div>
+          <div class="sw-field sw-half"><label for="lastName">Last name <span class="sw-req">*</span></label><input id="lastName" type="text" name="last_name" autocomplete="family-name" required></div>
+          <div class="sw-field sw-half"><label for="gender">Gender <span class="sw-req">*</span></label><select id="gender" name="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option></select></div>
+          <div class="sw-field sw-half"><label for="dateOfBirth">Date of birth <span class="sw-req">*</span></label><input id="dateOfBirth" type="date" name="date_of_birth" required></div>
+          <div class="sw-field sw-half"><label for="nationality">Nationality <span class="sw-req">*</span></label><select id="nationality" name="nationality" required><option value="">Select nationality</option><option>Ugandan</option><option>Kenyan</option><option>Tanzanian</option><option>Rwandan</option><option>South Sudanese</option><option>Burundian</option><option>Congolese</option><option>Other</option></select></div>
+          <div class="sw-field sw-half" id="otherNationalityField" hidden><label for="otherNationality">Specify nationality <span class="sw-req">*</span></label><input id="otherNationality" type="text" name="other_nationality"></div>
+          <div class="sw-field sw-half"><label for="section">Section <span class="sw-req">*</span></label><select id="section" name="section" required><option value="">Select section</option><option>Boarding</option><option>Day</option></select></div>
+          <div class="sw-field sw-half"><label for="classApplying">Applying for class <span class="sw-req">*</span></label><select id="classApplying" name="class" required><option value="">Select class</option><option>S1</option><option>S2</option><option>S3</option><option>S5</option></select></div>
+          <div class="sw-field"><label for="pleResults">PLE results</label><input id="pleResults" type="text" name="ple_results" placeholder="Enter PLE results"></div>
+          <div class="sw-field"><label for="reportCard">Previous school report card</label><input id="reportCard" type="file" name="report_card" accept=".pdf,.jpg,.jpeg,.png"><small class="admission-hint">Accepted formats: PDF, JPG or PNG.</small></div>
+        </div>
 
-</form>
+        <div class="admission-form-heading admission-form-heading-spaced">
+          <div><span class="admission-step">02 / GUARDIAN DETAILS</span><h3>Parent or guardian</h3></div>
+        </div>
+        <div class="sw-form-grid">
+          <div class="sw-field"><label for="guardianName">Guardian name <span class="sw-req">*</span></label><input id="guardianName" type="text" name="guardian_name" autocomplete="name" required></div>
+          <div class="sw-field sw-half"><label for="guardianContact">Guardian contact number <span class="sw-req">*</span></label><input id="guardianContact" type="tel" name="guardian_contact" autocomplete="tel" required></div>
+          <div class="sw-field sw-half"><label for="guardianContact2">Alternative contact number</label><input id="guardianContact2" type="tel" name="guardian_contact_2"></div>
+        </div>
 
-<style>
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-}
+        <div class="admission-form-heading admission-form-heading-spaced">
+          <div><span class="admission-step">03 / ADDITIONAL INFORMATION</span><h3>A little more about you</h3></div>
+        </div>
+        <div class="sw-form-grid">
+          <div class="sw-field"><label for="referralSource">How did you hear about Kakoola High School? <span class="sw-req">*</span></label><select id="referralSource" name="referral_source" required><option value="">Select an option</option><option>Friend or Relative</option><option>Parent or Guardian</option><option>Former Student</option><option>Primary School</option><option>Social Media</option><option>School Website</option><option>Advertisement</option><option>Other</option></select></div>
+          <div class="sw-field"><label for="hasRelative">Do you have a relative at the school? <span class="sw-req">*</span></label><select id="hasRelative" name="has_relative" required><option value="">Select an option</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+          <div class="sw-field" id="relativeField" hidden><label for="relativeDetails">Relative's name and class <span class="sw-req">*</span></label><input id="relativeDetails" type="text" name="relative_details" placeholder="Enter their name and class"></div>
+        </div>
 
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-
-.field.full {
-  grid-column: 1 / -1;
-}
-
-.field label {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.field input,
-.field select {
-  width: 100%;
-  min-width: 0;
-  padding: 13px 14px;
-  border: 1px solid #dce3dc;
-  border-radius: 7px;
-  background: #fff;
-  font: inherit;
-  font-size: 14px;
-  box-sizing: border-box;
-}
-
-.field input:focus,
-.field select:focus {
-  outline: none;
-  border-color: #123d2b;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.submit-btn {
-  margin-top: 28px;
-  padding: 15px 28px;
-  width: 100%;
-  background: #123d2b;
-  color: #fff;
-  border: none;
-  border-radius: 7px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.submit-btn:hover {
-  background: #20543d;
-}
-
-@media (max-width: 600px) {
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .field.full {
-    grid-column: auto;
-  }
-}
-</style>
-
+        <div class="admission-submit-area">
+          <button type="button" class="sw-btn sw-btn-primary admission-submit" disabled>Online applications coming soon</button>
+          <p>This form is currently a design preview. Your information will not be sent or stored.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
 <script>
-const nationality = document.getElementById('nationality');
-const otherField = document.getElementById('otherNationalityField');
-const otherInput = otherField.querySelector('input');
+(function () {
+  const nationality = document.getElementById('nationality');
+  const otherField = document.getElementById('otherNationalityField');
+  const otherInput = document.getElementById('otherNationality');
+  const relative = document.getElementById('hasRelative');
+  const relativeField = document.getElementById('relativeField');
+  const relativeInput = document.getElementById('relativeDetails');
 
-nationality.addEventListener('change', () => {
-  const show = nationality.value === 'Other';
-  otherField.classList.toggle('hidden', !show);
-  otherInput.required = show;
-});
+  nationality.addEventListener('change', function () {
+    const show = nationality.value === 'Other';
+    otherField.hidden = !show;
+    otherInput.required = show;
+  });
 
-const relative = document.getElementById('hasRelative');
-const relativeField = document.getElementById('relativeField');
-const relativeInput = document.getElementById('relativeDetails');
-
-relative.addEventListener('change', () => {
-  const show = relative.value === 'Yes';
-  relativeField.classList.toggle('hidden', !show);
-  relativeInput.required = show;
-});
+  relative.addEventListener('change', function () {
+    const show = relative.value === 'Yes';
+    relativeField.hidden = !show;
+    relativeInput.required = show;
+  });
+})();
 </script>
-</div></div></div></div></section></main><footer class="sw-footer x-footer sw-f-dark sw-on-dark"><div class="sw-container"><div class="sw-footer-top"><div class="sw-footer-brand"><div class="sw-footer-logo"><a class="sw-logo" href="index.html" aria-label="Home"><span class="sw-logo-text">Kakoola High School</span></a></div><p class="sw-footer-about">Kakoola High School was established in 2003 to provide secondary education to children from Kakoola village and beyond. Its mission has since expanded to improving education standards, uplifting communities, and contributing to national development.</p><div class="sw-socials sw-soc-soft"><a class="sw-social" href="https://www.facebook.com/KakoolaHSch/" target="_blank" rel="noopener" aria-label="facebook"><svg class="ic " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a class="sw-social" href="https://x.com/KakoolaHS" target="_blank" rel="noopener" aria-label="twitter"><svg class="ic " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a><a class="sw-social" href="#" target="_blank" rel="noopener" aria-label="whatsapp"><svg class="ic " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a></div></div><div class="sw-footer-col"><h4>Explore</h4><ul><li><a class="" href="index.html">Home</a></li><li><a class="" href="about.html">About Us</a></li><li><a class="" href="blog.html">Blog</a></li><li><a class="" href="admission.html">Apply</a></li></ul></div><div class="sw-footer-col"><h4>Contact</h4><ul><li><a class="" href="mailto:info@kakoolahighschool.ac.ug">info@kakoolahighschool.ac.ug</a></li><li><a class="" href="tel:0763429143">0763429143</a></li><li><a class="" href="tel:0745071994">0745071994</a></li></ul></div><div class="sw-footer-col"><h4>Support</h4><ul><li><a class="" href="https://dotshule.ug/" target="_blank" rel="noopener">Staff Portal</a></li><li><a class="" href="https://dotshule.ug/" target="_blank" rel="noopener">Students Portal</a></li><li><a class="" href="#">Link</a></li><li><a class="" href="privacy-policy.html">Privacy Policy</a></li><li><a class="" href="terms-of-service.html">Terms of Service</a></li></ul></div></div><div class="sw-footer-bottom"><p class="sw-copy">© 2026 Kakoola High School. All rights reserved.</p></div></div></footer>
+</section></main><footer class="sw-footer x-footer sw-f-dark sw-on-dark"><div class="sw-container"><div class="sw-footer-top"><div class="sw-footer-brand"><div class="sw-footer-logo"><a class="sw-logo" href="index.html" aria-label="Home"><span class="sw-logo-text">Kakoola High School</span></a></div><p class="sw-footer-about">Kakoola High School was established in 2003 to provide secondary education to children from Kakoola village and beyond. Its mission has since expanded to improving education standards, uplifting communities, and contributing to national development.</p><div class="sw-socials sw-soc-soft"><a class="sw-social" href="https://www.facebook.com/KakoolaHSch/" target="_blank" rel="noopener" aria-label="facebook"><svg class="ic " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a class="sw-social" href="https://x.com/KakoolaHS" target="_blank" rel="noopener" aria-label="twitter"><svg class="ic " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a><a class="sw-social" href="#" target="_blank" rel="noopener" aria-label="whatsapp"><svg class="ic " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a></div></div><div class="sw-footer-col"><h4>Explore</h4><ul><li><a class="" href="index.html">Home</a></li><li><a class="" href="about.html">About Us</a></li><li><a class="" href="blog.html">Blog</a></li><li><a class="" href="admission.html">Apply</a></li></ul></div><div class="sw-footer-col"><h4>Contact</h4><ul><li><a class="" href="mailto:info@kakoolahighschool.ac.ug">info@kakoolahighschool.ac.ug</a></li><li><a class="" href="tel:0763429143">0763429143</a></li><li><a class="" href="tel:0745071994">0745071994</a></li></ul></div><div class="sw-footer-col"><h4>Support</h4><ul><li><a class="" href="https://dotshule.ug/" target="_blank" rel="noopener">Staff Portal</a></li><li><a class="" href="https://dotshule.ug/" target="_blank" rel="noopener">Students Portal</a></li><li><a class="" href="#">Link</a></li><li><a class="" href="privacy-policy.html">Privacy Policy</a></li><li><a class="" href="terms-of-service.html">Terms of Service</a></li></ul></div></div><div class="sw-footer-bottom"><p class="sw-copy">© 2026 Kakoola High School. All rights reserved.</p></div></div></footer>
 <script src="js/site.js" defer></script>
 </body>
 </html>
