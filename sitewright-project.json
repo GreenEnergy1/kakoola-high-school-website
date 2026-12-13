@@ -1671,7 +1671,7 @@
               "columns": [
                 {
                   "id": "admissionformsectioncol",
-                  "span": 12,
+                  "span": 8,
                   "elements": [
                     {
                       "id": "admissionformtitle",
@@ -1692,26 +1692,6 @@
                         "html": "<p>Complete the student and guardian details below. Fields marked with an asterisk are required.</p>"
                       },
                       "s": {},
-                      "t": {},
-                      "m": {},
-                      "a": {}
-                    },
-                    {
-                      "id": "admissionformnote",
-                      "type": "feature",
-                      "p": {
-                        "icon": "graduation-cap",
-                        "title": "Your next chapter starts here.",
-                        "text": "We look forward to welcoming you to Kakoola High School. Use this form to prepare the information needed for an application.\n\nBefore you begin: Have the student's details, guardian contact information and previous school report card ready.",
-                        "layout": "left"
-                      },
-                      "s": {
-                        "iconFill": "none",
-                        "card": true,
-                        "border": false,
-                        "mt": 0,
-                        "pad": 20
-                      },
                       "t": {},
                       "m": {},
                       "a": {}
@@ -1740,7 +1720,7 @@
                             "type": "select",
                             "required": true,
                             "half": true,
-                            "options": "Male\nFemale"
+                            "options": "Male, Female"
                           },
                           {
                             "label": "Date of birth",
@@ -1754,35 +1734,28 @@
                             "type": "select",
                             "required": true,
                             "half": true,
-                            "options": "Ugandan\nKenyan\nTanzanian\nRwandan\nSouth Sudanese\nBurundian\nCongolese\nOther"
+                            "options": "Ugandan, Kenyan, Tanzanian, Rwandan, South Sudanese, Burundian, Congolese, Other"
+                          },
+                          {
+                            "label": "Other nationality (if applicable)",
+                            "type": "text",
+                            "required": false,
+                            "half": true,
+                            "options": ""
                           },
                           {
                             "label": "Section",
                             "type": "select",
                             "required": true,
                             "half": true,
-                            "options": "Boarding\nDay"
+                            "options": "Boarding, Day"
                           },
                           {
                             "label": "Applying for class",
                             "type": "select",
                             "required": true,
                             "half": true,
-                            "options": "S1\nS2\nS3\nS5"
-                          },
-                          {
-                            "label": "PLE results",
-                            "type": "text",
-                            "required": false,
-                            "half": false,
-                            "options": ""
-                          },
-                          {
-                            "label": "Previous school report card (PDF/JPG/PNG)",
-                            "type": "text",
-                            "required": false,
-                            "half": false,
-                            "options": ""
+                            "options": "S1, S2, S3, S5"
                           },
                           {
                             "label": "Guardian name",
@@ -1810,14 +1783,14 @@
                             "type": "select",
                             "required": true,
                             "half": false,
-                            "options": "Friend or Relative\nParent or Guardian\nFormer Student\nPrimary School\nSocial Media\nSchool Website\nAdvertisement\nOther"
+                            "options": "Friend or Relative, Parent or Guardian, Former Student, Primary School, Social Media, School Website, Advertisement, Other"
                           },
                           {
                             "label": "Do you have a relative at the school?",
                             "type": "select",
                             "required": true,
                             "half": false,
-                            "options": "Yes\nNo"
+                            "options": "Yes, No"
                           },
                           {
                             "label": "Relative's name and class (if applicable)",
@@ -1828,7 +1801,7 @@
                           }
                         ],
                         "submit": "Online applications coming soon",
-                        "success": "This form is currently a design preview. Your information will not be sent or stored.",
+                        "success": "This is a design preview. Online submission is not yet available, and your information will not be sent or stored.",
                         "subject": "Kakoola High School admission application",
                         "full": false
                       },
@@ -1852,10 +1825,39 @@
                   "s": {},
                   "t": {},
                   "m": {}
+                },
+                {
+                  "id": "admissionformsidebar",
+                  "span": 4,
+                  "elements": [
+                    {
+                      "id": "admissionformnote",
+                      "type": "feature",
+                      "p": {
+                        "icon": "graduation-cap",
+                        "title": "Your next chapter starts here.",
+                        "text": "We look forward to welcoming you to Kakoola High School. Have the student's details, guardian contact information and previous school report card ready before beginning.",
+                        "layout": "left"
+                      },
+                      "s": {
+                        "iconFill": "none",
+                        "card": true,
+                        "border": false,
+                        "mt": 0,
+                        "pad": 20
+                      },
+                      "t": {},
+                      "m": {},
+                      "a": {}
+                    }
+                  ],
+                  "s": {},
+                  "t": {},
+                  "m": {}
                 }
               ],
               "s": {
-                "gap": "md",
+                "gap": "lg",
                 "va": "start"
               },
               "t": {},
@@ -1984,7 +1986,7 @@
               "columns": [
                 {
                   "id": "postbodycol",
-                  "span": 12,
+                  "span": 8,
                   "elements": [
                     {
                       "id": "postcover",
@@ -2168,36 +2170,10 @@
                   "s": {},
                   "t": {},
                   "m": {}
-                }
-              ],
-              "s": {
-                "gap": "md",
-                "va": "start"
-              },
-              "t": {},
-              "m": {}
-            }
-          ],
-          "s": {
-            "bg": "none",
-            "pt": 18,
-            "pb": 36,
-            "width": "normal"
-          },
-          "t": {},
-          "m": {}
-        },
-        {
-          "id": "postsidebar",
-          "name": "Explore more",
-          "anchor": "",
-          "rows": [
-            {
-              "id": "postsidebarrow",
-              "columns": [
+                },
                 {
                   "id": "postsidebarcol",
-                  "span": 12,
+                  "span": 4,
                   "elements": [
                     {
                       "id": "postlatestheading",
@@ -2215,7 +2191,7 @@
                       "id": "postside1",
                       "type": "card",
                       "p": {
-                        "image": "",
+                        "image": "asset:a4oro4h1tn",
                         "tag": "School Life",
                         "title": "Learning Beyond the Classroom",
                         "text": "12 December 2026",
@@ -2234,7 +2210,7 @@
                       "id": "postside2",
                       "type": "card",
                       "p": {
-                        "image": "page:pg4d5n156z4",
+                        "image": "asset:a4oro4h1tn",
                         "tag": "",
                         "title": "The Value of Teamwork in School",
                         "text": "School community",
@@ -2253,7 +2229,7 @@
                       "id": "postside3",
                       "type": "card",
                       "p": {
-                        "image": "page:pg4d5n156z4",
+                        "image": "asset:a4oro4h1tn",
                         "tag": "",
                         "title": "Making Room for Creativity",
                         "text": "Student development",
@@ -2342,7 +2318,7 @@
                 }
               ],
               "s": {
-                "gap": "md",
+                "gap": "lg",
                 "va": "start"
               },
               "t": {},
@@ -2351,8 +2327,8 @@
           ],
           "s": {
             "bg": "none",
-            "pt": 36,
-            "pb": 48,
+            "pt": 18,
+            "pb": 36,
             "width": "normal"
           },
           "t": {},
@@ -2440,7 +2416,7 @@
               "columns": [
                 {
                   "id": "blogspotlightcol",
-                  "span": 12,
+                  "span": 8,
                   "elements": [
                     {
                       "id": "blogspotlighttitle",
@@ -2528,10 +2504,60 @@
                   "s": {},
                   "t": {},
                   "m": {}
+                },
+                {
+                  "id": "blogspotlightaside",
+                  "span": 4,
+                  "elements": [
+                    {
+                      "id": "blogctafeature",
+                      "type": "feature",
+                      "p": {
+                        "icon": "messages-square",
+                        "title": "Have a story to share?",
+                        "text": "Get in touch with the school office to share news, achievements or moments from the Kakoola community.",
+                        "layout": "left"
+                      },
+                      "s": {
+                        "iconFill": "none",
+                        "card": true,
+                        "border": false,
+                        "mt": 0,
+                        "pad": 20
+                      },
+                      "t": {},
+                      "m": {},
+                      "a": {}
+                    },
+                    {
+                      "id": "blogctabutton",
+                      "type": "button",
+                      "p": {
+                        "items": [
+                          {
+                            "href": "page:pg2tv6w0s1x",
+                            "newTab": false,
+                            "icon": "",
+                            "variant": "primary",
+                            "text": "Contact the school"
+                          }
+                        ],
+                        "size": "md",
+                        "full": false
+                      },
+                      "s": {},
+                      "t": {},
+                      "m": {},
+                      "a": {}
+                    }
+                  ],
+                  "s": {},
+                  "t": {},
+                  "m": {}
                 }
               ],
               "s": {
-                "gap": "md",
+                "gap": "lg",
                 "va": "start"
               },
               "t": {},
@@ -2557,7 +2583,7 @@
               "columns": [
                 {
                   "id": "blogstoriescol",
-                  "span": 12,
+                  "span": 8,
                   "elements": [
                     {
                       "id": "blogstoriestitle",
@@ -2676,7 +2702,16 @@
                       "t": {},
                       "m": {},
                       "a": {}
-                    },
+                    }
+                  ],
+                  "s": {},
+                  "t": {},
+                  "m": {}
+                },
+                {
+                  "id": "blogstoriesaside",
+                  "span": 4,
+                  "elements": [
                     {
                       "id": "blogsidebarlatest",
                       "type": "feature",
@@ -2744,7 +2779,7 @@
                 }
               ],
               "s": {
-                "gap": "md",
+                "gap": "lg",
                 "va": "start"
               },
               "t": {},
@@ -2755,82 +2790,6 @@
             "bg": "none",
             "pt": 36,
             "pb": 48,
-            "width": "normal"
-          },
-          "t": {},
-          "m": {}
-        },
-        {
-          "id": "blogcta",
-          "name": "Share a story",
-          "anchor": "",
-          "rows": [
-            {
-              "id": "blogctarow",
-              "columns": [
-                {
-                  "id": "blogctacol",
-                  "span": 12,
-                  "elements": [
-                    {
-                      "id": "blogctafeature",
-                      "type": "feature",
-                      "p": {
-                        "icon": "messages-square",
-                        "title": "Have a story to share?",
-                        "text": "Get in touch with the school office to share news, achievements or moments from the Kakoola community.",
-                        "layout": "left"
-                      },
-                      "s": {
-                        "iconFill": "none",
-                        "card": true,
-                        "border": false,
-                        "mt": 0,
-                        "pad": 20
-                      },
-                      "t": {},
-                      "m": {},
-                      "a": {}
-                    },
-                    {
-                      "id": "blogctabutton",
-                      "type": "button",
-                      "p": {
-                        "items": [
-                          {
-                            "href": "page:pg2tv6w0s1x",
-                            "newTab": false,
-                            "icon": "",
-                            "variant": "primary",
-                            "text": "Contact the school"
-                          }
-                        ],
-                        "size": "md",
-                        "full": false
-                      },
-                      "s": {},
-                      "t": {},
-                      "m": {},
-                      "a": {}
-                    }
-                  ],
-                  "s": {},
-                  "t": {},
-                  "m": {}
-                }
-              ],
-              "s": {
-                "gap": "md",
-                "va": "start"
-              },
-              "t": {},
-              "m": {}
-            }
-          ],
-          "s": {
-            "bg": "none",
-            "pt": 24,
-            "pb": 60,
             "width": "normal"
           },
           "t": {},
