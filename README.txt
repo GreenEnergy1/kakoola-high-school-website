@@ -27,6 +27,8 @@ PAGES
   terms-of-service.html  –  Terms of Service
   privacy-policy.html  –  Privacy Policy
   contact.html  –  Contact
+  blog-archive.html  –  blog archive
+  download-center.html  –  Download Center
 
 EDIT LATER
 Open Ashlit Builder and choose "Import" with this ZIP file (or sitewright-project.json)
