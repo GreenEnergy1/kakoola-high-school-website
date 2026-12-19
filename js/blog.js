@@ -198,6 +198,12 @@
             dot.type = 'button';
             dot.setAttribute('aria-label', 'Slide ' + (index + 1));
             if (index === 0) dot.className = 'is-active';
+            dot.addEventListener('click', function () {
+              track.style.transform = 'translateX(' + (-100 * index) + '%)';
+              Array.prototype.forEach.call(dots.querySelectorAll('button'), function (button, buttonIndex) {
+                button.classList.toggle('is-active', buttonIndex === index);
+              });
+            });
             dots.appendChild(dot);
           }
         });
