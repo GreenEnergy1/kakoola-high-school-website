@@ -254,7 +254,7 @@
     if (!section) return;
     var container = section.querySelector('.sw-container');
     if (!container) return;
-    var rows = $('.sw-row', container);
+    var rows = $$('.sw-row', container);
     rows.slice(1).forEach(function (row) { row.remove(); });
     var row = doc.createElement('div');
     row.className = 'sw-row sw-gap-md sw-va-stretch';
