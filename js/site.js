@@ -65,7 +65,7 @@
   }
 
   // ── sliders ──
-  $('.sw-slider').forEach(function (slider) {
+  $$('.sw-slider').forEach(function (slider) {
     // Blog and gallery sliders are populated asynchronously by their page scripts.
     if (slider.closest('#blog-post, #school-gallery')) return;
     var track = slider.querySelector('.sw-slides');
@@ -102,14 +102,14 @@
   });
 
   // ── lightbox ──
-  var groups = $('.sw-gallery');
+  var groups = $$('.sw-gallery');
   groups.forEach(function (g) {
     // Delegate so gallery.js can replace the template images after this script runs.
     g.addEventListener('click', function (e) {
       var link = e.target.closest('a[data-lightbox]');
       if (!link || !g.contains(link)) return;
       e.preventDefault();
-      var items = $('a[data-lightbox]', g);
+      var items = $$('a[data-lightbox]', g);
       openLightbox(items, items.indexOf(link));
     });
   });
