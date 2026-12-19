@@ -9,7 +9,10 @@
   function safeUrl(value) {
     if (typeof value !== 'string') return '';
     var url = value.trim();
-    return /^(https?:\\/\\/|\\/|\\.\\/|\\.\\.\\/)/i.test(url) && !/^\\/\\//.test(url) ? url : '';
+    var allowed = url.indexOf('https://') === 0 || url.indexOf('http://') === 0 ||
+      (url.charAt(0) === '/' && url.charAt(1) !== '/') ||
+      url.indexOf('./') === 0 || url.indexOf('../') === 0;
+    return allowed ? url : '';
   }
   function captionOf(item) {
     return item.img_caption == null ? '' : String(item.img_caption).trim();
