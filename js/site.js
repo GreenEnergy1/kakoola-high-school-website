@@ -65,7 +65,9 @@
   }
 
   // ── sliders ──
-  $$('.sw-slider').forEach(function (slider) {
+  $('.sw-slider').forEach(function (slider) {
+    // The blog article slider is populated asynchronously by blog.js.
+    if (slider.closest('#blog-post')) return;
     var track = slider.querySelector('.sw-slides');
     var slides = $$('.sw-slide', slider);
     var dots = $$('.sw-sl-dots button', slider);
