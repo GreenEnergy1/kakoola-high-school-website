@@ -4,6 +4,7 @@ import sqlite3
 import uuid
 from datetime import date
 from pathlib import Path
+from contextlib import contextmanager
 from flask import Flask, jsonify, request, send_from_directory
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,13 +24,17 @@ EXPECTED = {
  "admin_table": {"staff_id","role","user_name","pw_hash"},
 }
 
+@contextmanager
 def db_connect():
     if not DB_PATH.is_file():
         raise FileNotFoundError(f"Database not found: {DB_PATH}")
     db = sqlite3.connect(DB_PATH)
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys = ON")
-    return db
+    try:
+        yield db
+    finally:
+        db.close()
 
 def schema_errors():
     errors = []
