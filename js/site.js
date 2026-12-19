@@ -66,8 +66,8 @@
 
   // ── sliders ──
   $('.sw-slider').forEach(function (slider) {
-    // The blog article slider is populated asynchronously by blog.js.
-    if (slider.closest('#blog-post')) return;
+    // Blog and gallery sliders are populated asynchronously by their page scripts.
+    if (slider.closest('#blog-post, #school-gallery')) return;
     var track = slider.querySelector('.sw-slides');
     var slides = $$('.sw-slide', slider);
     var dots = $$('.sw-sl-dots button', slider);
@@ -102,14 +102,15 @@
   });
 
   // ── lightbox ──
-  var groups = $$('.sw-gallery');
+  var groups = $('.sw-gallery');
   groups.forEach(function (g) {
-    var items = $$('a[data-lightbox]', g);
-    items.forEach(function (a, idx) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        openLightbox(items, idx);
-      });
+    // Delegate so gallery.js can replace the template images after this script runs.
+    g.addEventListener('click', function (e) {
+      var link = e.target.closest('a[data-lightbox]');
+      if (!link || !g.contains(link)) return;
+      e.preventDefault();
+      var items = $('a[data-lightbox]', g);
+      openLightbox(items, items.indexOf(link));
     });
   });
   function openLightbox(items, idx) {
