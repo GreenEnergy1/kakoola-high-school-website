@@ -145,14 +145,8 @@
       }
       content.appendChild(meta);
 
-      var arrow = doc.createElement('span');
-      arrow.className = 'latest-post-card-arrow';
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.textContent = '↗';
-
       card.appendChild(number);
       card.appendChild(content);
-      card.appendChild(arrow);
       if (anchor && anchor.parentNode === sidebar) sidebar.insertBefore(card, anchor);
       else sidebar.appendChild(card);
     });
