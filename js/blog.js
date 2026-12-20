@@ -344,7 +344,7 @@
     var authorCopy = doc.createElement('div');
     authorCopy.className = 'blog-author-copy';
     var authorName = doc.createElement('strong');
-    authorName.textContent = text(item.author_name, 'Kakoola High School');
+    authorName.textContent = text(item.author_name, text(item.author_username, 'Kakoola High School'));
     var authorRole = doc.createElement('span');
     authorRole.textContent = text(item.author_role, 'School Administration');
     authorCopy.appendChild(authorName);
