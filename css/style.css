@@ -393,3 +393,11 @@ a.sw-gal-item:hover img{transform:scale(1.05)}
 .downloads-grid .sw-more:hover{filter:brightness(1.08);text-decoration:none}
 .downloads-grid .sw-api-status{grid-column:1/-1}
 @media(max-width:767px){.downloads-grid{row-gap:20px}.downloads-grid .sw-card-media{min-height:108px}.downloads-grid .sw-card-body{padding:20px}}
+
+/* Blog post: latest stories as compact clickable cards */
+#blog-post .latest-post-card{display:flex;flex-direction:column;gap:10px;margin:0 0 12px;padding:16px 18px;border:1px solid var(--c-border);border-radius:var(--radius);background:var(--c-card);color:var(--c-text);text-decoration:none;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+#blog-post .latest-post-card:hover{border-color:var(--c-primary);transform:translateY(-2px);box-shadow:var(--sh-sm);text-decoration:none}
+#blog-post .latest-post-card-title{font-weight:700;line-height:1.45}
+#blog-post .latest-post-card-action{font-size:var(--type-sm);font-weight:600;color:var(--c-primary)}
+#blog-post .latest-post-empty{color:var(--c-muted);font-size:var(--type-sm)}
+#blog-post .sw-socials button.sw-social{cursor:pointer;border:0;font:inherit}
