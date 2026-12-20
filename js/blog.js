@@ -100,38 +100,30 @@
     if (!sidebar) return;
     var heading = sidebar.querySelector('.sw-e-heading h3, h3');
     if (heading) heading.textContent = 'Latest posts';
-    var existing = Array.prototype.slice.call(sidebar.querySelectorAll('.sw-e-text'));
-    var dividerNodes = Array.prototype.slice.call(sidebar.querySelectorAll('.sw-e-divider'));
-    existing.forEach(function (node) { node.remove(); });
-    dividerNodes.forEach(function (node) { node.remove(); });
+    Array.prototype.slice.call(sidebar.querySelectorAll('.sw-e-text, .sw-e-divider, .latest-post-card, .latest-post-empty')).forEach(function (node) { node.remove(); });
     var latest = (items || []).filter(function (item) {
       return item && item.slug && item.slug !== excludedSlug;
     }).slice(0, 5);
     var anchor = sidebar.querySelector('.sw-e-button, .sw-button, a[href="blog.html"]');
     latest.forEach(function (item) {
-      var wrapper = doc.createElement('div');
-      wrapper.className = 'sw-e-text';
-      var rich = doc.createElement('div');
-      rich.className = 'sw-rich';
-      var link = doc.createElement('a');
-      link.href = articleUrl(item);
-      link.textContent = text(item.blog_title, 'Read article');
-      rich.appendChild(link);
-      wrapper.appendChild(rich);
-      if (anchor && anchor.parentNode === sidebar) sidebar.insertBefore(wrapper, anchor);
-      else sidebar.appendChild(wrapper);
-      var divider = doc.createElement('div');
-      divider.className = 'sw-e-divider';
-      if (anchor && anchor.parentNode === sidebar) sidebar.insertBefore(divider, anchor);
-      else sidebar.appendChild(divider);
+      var card = doc.createElement('a');
+      card.className = 'latest-post-card';
+      card.href = articleUrl(item);
+      var title = doc.createElement('span');
+      title.className = 'latest-post-card-title';
+      title.textContent = text(item.blog_title, 'Read article');
+      var action = doc.createElement('span');
+      action.className = 'latest-post-card-action';
+      action.textContent = 'Read story';
+      card.appendChild(title);
+      card.appendChild(action);
+      if (anchor && anchor.parentNode === sidebar) sidebar.insertBefore(card, anchor);
+      else sidebar.appendChild(card);
     });
     if (!latest.length) {
-      var empty = doc.createElement('div');
-      empty.className = 'sw-e-text';
-      var richEmpty = doc.createElement('div');
-      richEmpty.className = 'sw-rich';
-      richEmpty.textContent = 'No other stories yet.';
-      empty.appendChild(richEmpty);
+      var empty = doc.createElement('p');
+      empty.className = 'latest-post-empty';
+      empty.textContent = 'No other stories yet.';
       if (anchor && anchor.parentNode === sidebar) sidebar.insertBefore(empty, anchor);
       else sidebar.appendChild(empty);
     }
@@ -186,27 +178,28 @@
   var updateShareLinks = function (item) {
     var pageUrl = window.location.origin + window.location.pathname + window.location.search;
     var title = text(item.blog_title, 'Kakoola High School');
-    var shareButton = doc.querySelector('[data-share="system"]');
-    var copyButton = doc.querySelector('[data-copy-link]');
-    if (shareButton && !shareButton.dataset.bound) {
+    var shareButtons = doc.querySelectorAll('[data-share="system"]');
+    var copyButtons = doc.querySelectorAll('[data-copy-link]');
+    shareButtons.forEach(function (shareButton) {
+      if (shareButton.dataset.bound) return;
       shareButton.dataset.bound = 'true';
       shareButton.addEventListener('click', function () {
         if (navigator.share) {
           navigator.share({ title: title, text: title, url: pageUrl }).catch(function (error) {
             if (error && error.name !== 'AbortError') {
-              copyText(pageUrl).then(function () { shareButton.setAttribute('aria-label', 'Link copied'); })
+              copyText(pageUrl).then(function () { shareButton.title = 'Link copied'; })
                 .catch(function () { window.prompt('Copy this article link:', pageUrl); });
             }
           });
         } else {
           copyText(pageUrl).then(function () {
-            shareButton.setAttribute('aria-label', 'Link copied');
             shareButton.title = 'Link copied';
           }).catch(function () { window.prompt('Copy this article link:', pageUrl); });
         }
       });
-    }
-    if (copyButton && !copyButton.dataset.bound) {
+    });
+    copyButtons.forEach(function (copyButton) {
+      if (copyButton.dataset.bound) return;
       copyButton.dataset.bound = 'true';
       copyButton.addEventListener('click', function () {
         copyText(pageUrl).then(function () {
@@ -214,7 +207,7 @@
           copyButton.title = 'Link copied';
         }).catch(function () { window.prompt('Copy this article link:', pageUrl); });
       });
-    }
+    });
     var canonical = doc.querySelector('link[rel="canonical"]');
     if (canonical) canonical.href = pageUrl;
     var ogUrl = doc.querySelector('meta[property="og:url"]');
