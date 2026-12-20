@@ -64,13 +64,26 @@
       addText(metadata, 'span', 'download-meta-size', sizeLabel);
     }
     if (metadata.childNodes.length) body.appendChild(metadata);
+    var actions = document.createElement('div');
+    actions.className = 'download-actions';
+
+    var preview = document.createElement('a');
+    preview.className = 'download-preview';
+    preview.href = url;
+    preview.target = '_blank';
+    preview.rel = 'noopener noreferrer';
+    preview.textContent = 'Preview';
+    preview.setAttribute('aria-label', 'Preview ' + (item.file_title || 'school document'));
+    actions.appendChild(preview);
+
     var link = document.createElement('a');
     link.className = 'sw-more';
     link.href = url;
     link.textContent = 'Download';
     link.setAttribute('download', '');
     link.setAttribute('aria-label', 'Download ' + (item.file_title || 'school document'));
-    body.appendChild(link);
+    actions.appendChild(link);
+    body.appendChild(actions);
     card.appendChild(body);
     wrapper.appendChild(card);
     col.appendChild(wrapper);
