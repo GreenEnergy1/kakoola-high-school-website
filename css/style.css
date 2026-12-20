@@ -1022,6 +1022,9 @@ body.download-preview-open{overflow:hidden}
 }
 
 
+/* The drawer close control is mobile-only; JS may create it at every viewport size. */
+.sw-header .sw-nav-close{display:none}
+
 /* Explicit close control inside the mobile navigation drawer. */
 @media(max-width:991px){
   .sw-header .sw-nav-close{
