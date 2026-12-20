@@ -1129,3 +1129,76 @@ body.download-preview-open{overflow:hidden}
   .legal-page .sw-section{padding-top:21px;padding-bottom:21px}
   .legal-page .sw-section.sw-first{padding-top:36px;padding-bottom:30px}
 }
+
+
+/* Co-curricular page: editorial layout with content separated from presentation. */
+.cocurricular-page{--co-ink:#202b27;--co-muted:#65736c;--co-line:#e2e9e4;--co-paper:#f5f7f3;--co-accent:#7b2a0a}
+.cocurricular-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:490px;padding:92px 0 86px!important;overflow:hidden;background:#18251f;color:#fff}
+.cocurricular-hero-image{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(12,25,19,.9),rgba(12,25,19,.62) 54%,rgba(12,25,19,.12)),url('../assets/img-20250625-wa0033-1024x682.jpg') center 45%/cover no-repeat}
+.cocurricular-hero-inner{position:relative}
+.cocurricular-eyebrow,.cocurricular-kicker{margin:0 0 13px;color:#b5c9b8;font-size:var(--type-xs);font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.cocurricular-hero h1{max-width:780px;margin:0;color:#fff;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:850;line-height:.98;letter-spacing:-.065em}
+.cocurricular-hero h1 span{color:#d6a47f}
+.cocurricular-hero-copy{max-width:570px;margin:23px 0 25px;color:rgba(255,255,255,.82);font-size:var(--type-lg);line-height:1.65}
+.cocurricular-hero-link{display:inline-flex;align-items:center;gap:13px;color:#fff;font-size:var(--type-sm);font-weight:750;text-decoration:none}
+.cocurricular-hero-link span{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.5);border-radius:50%}
+.cocurricular-section{padding-top:88px;padding-bottom:88px}
+.cocurricular-section-head{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:34px}
+.cocurricular-section-head h2,.cocurricular-subjects-intro h2,.cocurricular-cta h2{margin:0;color:var(--co-ink);font-size:var(--type-xl);font-weight:850;line-height:1.12;letter-spacing:-.045em}
+.cocurricular-section-head .cocurricular-kicker,.cocurricular-subjects-intro .cocurricular-kicker,.cocurricular-cta .cocurricular-kicker{color:var(--co-accent)}
+.cocurricular-section-head>p{max-width:430px;margin:0;color:var(--co-muted);font-size:var(--type-sm);line-height:1.75}
+.cocurricular-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.cocurricular-card{min-width:0;overflow:hidden;border:1px solid var(--co-line);border-radius:17px;background:#fff;box-shadow:0 12px 34px rgba(27,43,33,.055)}
+.cocurricular-card-media{position:relative;overflow:hidden;aspect-ratio:16/10;background:#e8eee8}
+.cocurricular-card-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.cocurricular-card:hover .cocurricular-card-media img{transform:scale(1.035)}
+.cocurricular-card-number{position:absolute;right:15px;top:15px;display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(19,36,27,.68);color:#fff;font-size:var(--type-xs);font-weight:800}
+.cocurricular-card-body{padding:24px 23px 25px}
+.cocurricular-card-body h3{margin:0 0 9px;color:var(--co-ink);font-size:var(--type-lg);font-weight:800;letter-spacing:-.025em}
+.cocurricular-card-body>p{margin:0 0 18px;color:var(--co-muted);font-size:var(--type-sm);line-height:1.65}
+.cocurricular-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.cocurricular-tags li{padding:7px 10px;border:1px solid var(--co-line);border-radius:7px;background:var(--co-paper);color:#34443a;font-size:var(--type-xs);font-weight:650}
+.cocurricular-subjects-section{padding:78px 0;background:var(--co-paper)}
+.cocurricular-subjects-layout{display:grid;grid-template-columns:minmax(220px,.78fr) minmax(0,1.22fr);gap:65px;align-items:start}
+.cocurricular-subjects-intro>p:last-child{max-width:390px;margin:18px 0 0;color:var(--co-muted);font-size:var(--type-sm);line-height:1.75}
+.cocurricular-subject-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.cocurricular-subject-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:13px 16px;border:1px solid var(--co-line);border-radius:10px;background:#fff;color:var(--co-ink);font-size:var(--type-sm);font-weight:750}
+.cocurricular-subject-list small{color:var(--co-muted);font-size:var(--type-xs);font-weight:600}
+.cocurricular-empty-panel{display:flex;align-items:flex-start;gap:17px;padding:24px;border:1px dashed #cbd7ce;border-radius:13px;background:rgba(255,255,255,.65)}
+.cocurricular-empty-mark{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:#e5ede5;color:#365943;font-size:22px;font-weight:500}
+.cocurricular-empty-panel h3{margin:1px 0 6px;color:var(--co-ink);font-size:var(--type-base);font-weight:800}
+.cocurricular-empty-panel p{margin:0;color:var(--co-muted);font-size:var(--type-sm);line-height:1.65}
+.cocurricular-combinations-section{padding-top:82px;padding-bottom:84px}
+.cocurricular-combinations-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cocurricular-combination-card{position:relative;min-height:190px;padding:25px;border:1px solid var(--co-line);border-radius:13px;background:#fff}
+.cocurricular-combination-index{display:block;margin-bottom:19px;color:var(--co-accent);font-size:var(--type-xs);font-weight:850;letter-spacing:.1em}
+.cocurricular-combination-card h3{margin:0 0 8px;color:var(--co-ink);font-size:var(--type-base);font-weight:800}
+.cocurricular-combination-card p{margin:0 0 12px;color:var(--co-muted);font-size:var(--type-sm);line-height:1.6}
+.cocurricular-combination-card ul{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
+.cocurricular-combination-card li{padding:6px 9px;border-radius:6px;background:var(--co-paper);color:#34443a;font-size:var(--type-xs);font-weight:700}
+.cocurricular-combination-card small{display:block;margin-top:14px;color:var(--co-muted);font-size:var(--type-xs)}
+.cocurricular-combinations-empty{grid-column:1/-1}
+.cocurricular-note{margin:17px 0 0;color:var(--co-muted);font-size:var(--type-xs);line-height:1.6}
+.cocurricular-cta-section{padding:0 0 85px}
+.cocurricular-cta{display:flex;align-items:center;justify-content:space-between;gap:35px;padding:38px 42px;border-radius:17px;background:#20382b;color:#fff}
+.cocurricular-cta .cocurricular-kicker{color:#d6a47f}
+.cocurricular-cta h2{max-width:570px;color:#fff}
+.cocurricular-cta p:not(.cocurricular-kicker){max-width:570px;margin:12px 0 0;color:rgba(255,255,255,.76);font-size:var(--type-sm);line-height:1.65}
+.cocurricular-cta-button{display:inline-flex;align-items:center;justify-content:center;gap:15px;flex:none;min-height:48px;padding:12px 18px;border-radius:8px;background:#fff;color:#20382b;font-size:var(--type-sm);font-weight:800;text-decoration:none}
+.cocurricular-loading,.cocurricular-empty{grid-column:1/-1;color:var(--co-muted);font-size:var(--type-sm)}
+@media(max-width:900px){.cocurricular-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cocurricular-subjects-layout{grid-template-columns:1fr;gap:27px}.cocurricular-section-head{align-items:start;flex-direction:column;gap:14px}}
+@media(max-width:767px){
+ .cocurricular-hero{min-height:430px;padding:75px 0 68px!important}
+ .cocurricular-hero-image{background-position:58% center}
+ .cocurricular-hero h1{font-size:clamp(2.7rem,13vw,4rem)}
+ .cocurricular-hero-copy{font-size:var(--type-base)}
+ .cocurricular-section,.cocurricular-combinations-section{padding-top:58px;padding-bottom:58px}
+ .cocurricular-category-grid,.cocurricular-combinations-grid{grid-template-columns:1fr}
+ .cocurricular-card-media{aspect-ratio:16/9}
+ .cocurricular-card-body{padding:20px}
+ .cocurricular-subjects-section{padding:58px 0}
+ .cocurricular-subject-list{grid-template-columns:1fr}
+ .cocurricular-cta-section{padding:0 0 58px}
+ .cocurricular-cta{align-items:flex-start;flex-direction:column;padding:27px 23px}
+}
+@media(prefers-reduced-motion:reduce){.cocurricular-card-media img{transition:none}}
