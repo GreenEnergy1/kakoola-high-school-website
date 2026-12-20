@@ -825,3 +825,27 @@ body.download-preview-open{overflow:hidden}
 @media(max-width:767px){
   .blog-extra-grid{grid-template-columns:1fr;gap:20px}
 }
+
+
+/* Accessible pagination for the database-backed school gallery. */
+.gallery-pagination{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:8px;margin:30px auto 0;
+}
+.gallery-pagination button{
+  min-width:42px;min-height:42px;padding:8px 12px;
+  border:1px solid var(--c-border);border-radius:10px;
+  background:var(--c-card);color:var(--c-heading);font:inherit;
+  font-size:var(--type-sm);font-weight:600;cursor:pointer;
+}
+.gallery-pagination button:hover:not(:disabled),
+.gallery-pagination button.is-current{
+  border-color:var(--c-primary);background:var(--c-primary);color:var(--c-primary-ink);
+}
+.gallery-pagination button:focus-visible{outline:3px solid var(--c-primary);outline-offset:3px}
+.gallery-pagination button:disabled{opacity:.45;cursor:not-allowed}
+.gallery-page-status{flex-basis:100%;text-align:center;color:var(--c-muted);font-size:var(--type-sm)}
+@media(max-width:767px){
+  .gallery-pagination{gap:6px;margin-top:24px}
+  .gallery-pagination button{min-width:40px;min-height:40px;padding:7px 10px}
+}
