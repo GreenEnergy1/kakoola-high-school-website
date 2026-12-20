@@ -135,22 +135,84 @@
       showMessage(galleries[0], 'Gallery photos will appear here soon.');
       return;
     }
-    // Keep the first masonry block capped at 12 images. Every remaining
-    // image flows into the second block in API order, with no duplication.
-    var firstGalleryLimit = 12;
-    galleries.forEach(function (gallery, galleryIndex) {
-      var start = galleryIndex === 0 ? 0 : firstGalleryLimit;
-      var end = galleryIndex === 0
-        ? Math.min(firstGalleryLimit, items.length)
-        : items.length;
-      for (var i = start; i < end; i++) {
-        var node = makeGalleryItem(items[i], i);
-        if (node) gallery.appendChild(node);
+
+    // The first gallery remains a 12-image feature block. The second gallery
+    // displays 13 rows x 3 columns (39 images) per page on desktop.
+    var featuredLimit = 12;
+    var pageSize = 39;
+    var featuredGallery = galleries[0];
+    var pagedGallery = galleries[1];
+
+    for (var i = 0; i < Math.min(featuredLimit, items.length); i++) {
+      var featuredNode = makeGalleryItem(items[i], i);
+      if (featuredNode) featuredGallery.appendChild(featuredNode);
+    }
+    if (!pagedGallery) return;
+
+    var pageItems = items.slice(featuredLimit);
+    var totalPages = Math.max(1, Math.ceil(pageItems.length / pageSize));
+    var currentPage = 1;
+    var pagination = doc.createElement('nav');
+    pagination.className = 'gallery-pagination';
+    pagination.setAttribute('aria-label', 'Gallery pages');
+    pagination.setAttribute('aria-live', 'polite');
+
+    function makePageButton(label, page, className, ariaLabel) {
+      var button = doc.createElement('button');
+      button.type = 'button';
+      button.className = className || '';
+      button.textContent = label;
+      button.setAttribute('aria-label', ariaLabel || ('Go to page ' + page));
+      button.addEventListener('click', function () {
+        if (page === currentPage || page < 1 || page > totalPages) return;
+        currentPage = page;
+        renderPage();
+      });
+      return button;
+    }
+
+    function renderPage() {
+      pagedGallery.textContent = '';
+      var from = (currentPage - 1) * pageSize;
+      var to = Math.min(from + pageSize, pageItems.length);
+      for (var i = from; i < to; i++) {
+        var node = makeGalleryItem(pageItems[i], featuredLimit + i);
+        if (node) pagedGallery.appendChild(node);
       }
-      if (!gallery.children.length && galleryIndex === 0) {
-        showMessage(gallery, 'Gallery photos will appear here soon.');
+
+      pagination.textContent = '';
+      var previous = makePageButton('Previous', currentPage - 1, 'gallery-page-control',
+        'Go to previous gallery page');
+      previous.disabled = currentPage === 1;
+      pagination.appendChild(previous);
+
+      for (var page = 1; page <= totalPages; page++) {
+        var pageButton = makePageButton(String(page), page, 'gallery-page-number');
+        if (page === currentPage) {
+          pageButton.classList.add('is-current');
+          pageButton.setAttribute('aria-current', 'page');
+        }
+        pagination.appendChild(pageButton);
       }
-    });
+
+      var next = makePageButton('Next', currentPage + 1, 'gallery-page-control',
+        'Go to next gallery page');
+      next.disabled = currentPage === totalPages;
+      pagination.appendChild(next);
+
+      var status = doc.createElement('span');
+      status.className = 'gallery-page-status';
+      status.textContent = 'Page ' + currentPage + ' of ' + totalPages;
+      pagination.appendChild(status);
+    }
+
+    var galleryRow = pagedGallery.closest('.sw-row');
+    if (galleryRow && galleryRow.parentNode) {
+      galleryRow.parentNode.insertBefore(pagination, galleryRow.nextSibling);
+    } else {
+      pagedGallery.parentNode.appendChild(pagination);
+    }
+    renderPage();
   }
 
   fetch('/api/v1/gallery', { headers: { Accept: 'application/json' } })
@@ -164,14 +226,8 @@
       // API order is newest first. The slider always features the seven newest
       // records; gallery blocks are shuffled independently on every page load.
       renderSlider(items.slice(0, 7));
-      var shuffled = items.slice();
-      for (var i = shuffled.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var swap = shuffled[i];
-        shuffled[i] = shuffled[j];
-        shuffled[j] = swap;
-      }
-      renderGalleries(shuffled);
+      // Preserve API order so pagination remains stable between visits.
+      renderGalleries(items);
     })
     .catch(function () {
       showMessage(section.querySelector('.sw-container') || section,
