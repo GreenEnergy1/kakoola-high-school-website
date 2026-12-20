@@ -324,6 +324,11 @@
     var ogDescription = doc.querySelector('meta[property="og:description"]');
     if (ogDescription) ogDescription.content = text(item.blog_description, 'News and stories from Kakoola High School.');
   };
+  var authorInitials = function (value) {
+    return text(value, 'Kakoola High School').trim().split(/\\s+/).slice(0, 2).map(function (part) {
+      return part.charAt(0).toUpperCase();
+    }).join('') || 'KH';
+  };
   var renderPost = function (item) {
     var section = doc.querySelector('#blog-post');
     if (!section) return;
@@ -334,24 +339,35 @@
     var oldByline = main.querySelector('.blog-author-byline');
     if (oldByline) oldByline.remove();
     var byline = doc.createElement('div');
-    byline.className = 'blog-author-byline';
-    var avatar = doc.createElement('img');
-    avatar.className = 'blog-author-avatar';
-    avatar.src = safeUrl(item.author_photo_url) || 'assets/logo-a-2.png';
-    avatar.alt = '';
-    avatar.loading = 'lazy';
-    avatar.decoding = 'async';
+    byline.className = 'blog-author-byline kh-author';
+    var authorPhoto = safeUrl(item.author_photo_url);
+    var avatar = doc.createElement('div');
+    avatar.className = 'kh-avatar';
+    if (authorPhoto) {
+      var avatarImage = doc.createElement('img');
+      avatarImage.src = authorPhoto;
+      avatarImage.alt = '';
+      avatarImage.loading = 'lazy';
+      avatarImage.decoding = 'async';
+      avatarImage.onerror = function () {
+        avatarImage.remove();
+        avatar.textContent = authorInitials(item.author_name || item.author_username);
+        avatar.classList.add('is-placeholder');
+      };
+      avatar.appendChild(avatarImage);
+    } else {
+      avatar.textContent = authorInitials(item.author_name || item.author_username);
+      avatar.classList.add('is-placeholder');
+    }
     var authorCopy = doc.createElement('div');
-    authorCopy.className = 'blog-author-copy';
     var authorName = doc.createElement('strong');
     authorName.textContent = text(item.author_name, text(item.author_username, 'Kakoola High School'));
-    var authorRole = doc.createElement('span');
-    authorRole.textContent = text(item.author_role, 'School Administration');
+    var authorDescription = doc.createElement('p');
+    authorDescription.textContent = text(item.author_role, 'School Administration');
     authorCopy.appendChild(authorName);
-    authorCopy.appendChild(authorRole);
+    authorCopy.appendChild(authorDescription);
     byline.appendChild(avatar);
     byline.appendChild(authorCopy);
-    if (heading && heading.parentNode) heading.parentNode.insertBefore(byline, heading.nextSibling);
     var figure = main.querySelector('.sw-figure');
     if (figure) {
       var image = figure.querySelector('img');
@@ -452,6 +468,14 @@
         }, { passive: true });
         play();
       }
+    }
+    // Match the author card treatment from the original master-branch mockup.
+    var articleSlider = main.querySelector('.sw-e-slider');
+    if (articleSlider && articleSlider.parentNode) articleSlider.parentNode.insertBefore(byline, articleSlider.nextSibling);
+    else {
+      var contentBlock = main.querySelector('.sw-e-text');
+      if (contentBlock && contentBlock.parentNode) contentBlock.parentNode.insertBefore(byline, contentBlock.nextSibling);
+      else main.appendChild(byline);
     }
     // These Ashlit demo blocks have no corresponding fields in the blog API.
     Array.prototype.slice.call(main.querySelectorAll('.sw-e-feature, .sw-e-testimonial')).forEach(function (node) { node.remove(); });
