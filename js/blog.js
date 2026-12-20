@@ -161,6 +161,32 @@
     } catch (e) {}
     return String(value).split(/[\n,]+/).map(function (v) { return v.trim(); }).filter(Boolean);
   };
+  var updateShareLinks = function (item) {
+    var pageUrl = window.location.origin + window.location.pathname + window.location.search;
+    var title = text(item.blog_title, 'Kakoola High School');
+    var encodedUrl = encodeURIComponent(pageUrl);
+    var encodedTitle = encodeURIComponent(title);
+    var shareLinks = doc.querySelectorAll('[data-share]');
+    shareLinks.forEach(function (link) {
+      var platform = link.getAttribute('data-share');
+      if (platform === 'facebook') {
+        link.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl + '&quote=' + encodedTitle;
+      } else if (platform === 'x') {
+        link.href = 'https://x.com/intent/post?url=' + encodedUrl + '&text=' + encodedTitle;
+      } else if (platform === 'whatsapp') {
+        var message = title + ' ' + pageUrl;
+        link.href = 'https://wa.me/0000000000?text=' + encodeURIComponent(message);
+      }
+    });
+    var canonical = doc.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = pageUrl;
+    var ogUrl = doc.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = pageUrl;
+    var ogTitle = doc.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.content = title + ' | Kakoola High School';
+    var ogDescription = doc.querySelector('meta[property="og:description"]');
+    if (ogDescription) ogDescription.content = text(item.blog_description, 'News and stories from Kakoola High School.');
+  };
   var renderPost = function (item) {
     var section = doc.querySelector('#blog-post');
     if (!section) return;
@@ -285,7 +311,7 @@
       breadcrumb.appendChild(blog);
       breadcrumb.appendChild(doc.createTextNode(' / ' + text(item.blog_title, 'Article')));
     }
-    doc.title = text(item.blog_title, 'Article') + ' | Kakoola High School';
+    updateShareLinks(item);\n    doc.title = text(item.blog_title, 'Article') + ' | Kakoola High School';
     var meta = doc.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute('content', text(item.blog_description, 'News and stories from Kakoola High School.'));
   };
