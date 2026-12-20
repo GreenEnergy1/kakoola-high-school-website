@@ -161,23 +161,60 @@
     } catch (e) {}
     return String(value).split(/[\n,]+/).map(function (v) { return v.trim(); }).filter(Boolean);
   };
+  var copyText = function (value) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(value);
+    }
+    return new Promise(function (resolve, reject) {
+      var field = doc.createElement('textarea');
+      field.value = value;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      doc.body.appendChild(field);
+      field.select();
+      try {
+        var copied = doc.execCommand('copy');
+        field.remove();
+        copied ? resolve() : reject(new Error('Copy failed'));
+      } catch (error) {
+        field.remove();
+        reject(error);
+      }
+    });
+  };
   var updateShareLinks = function (item) {
     var pageUrl = window.location.origin + window.location.pathname + window.location.search;
     var title = text(item.blog_title, 'Kakoola High School');
-    var encodedUrl = encodeURIComponent(pageUrl);
-    var encodedTitle = encodeURIComponent(title);
-    var shareLinks = doc.querySelectorAll('[data-share]');
-    shareLinks.forEach(function (link) {
-      var platform = link.getAttribute('data-share');
-      if (platform === 'facebook') {
-        link.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl + '&quote=' + encodedTitle;
-      } else if (platform === 'x') {
-        link.href = 'https://x.com/intent/post?url=' + encodedUrl + '&text=' + encodedTitle;
-      } else if (platform === 'whatsapp') {
-        var message = title + ' ' + pageUrl;
-        link.href = 'https://wa.me/0000000000?text=' + encodeURIComponent(message);
-      }
-    });
+    var shareButton = doc.querySelector('[data-share="system"]');
+    var copyButton = doc.querySelector('[data-copy-link]');
+    if (shareButton && !shareButton.dataset.bound) {
+      shareButton.dataset.bound = 'true';
+      shareButton.addEventListener('click', function () {
+        if (navigator.share) {
+          navigator.share({ title: title, text: title, url: pageUrl }).catch(function (error) {
+            if (error && error.name !== 'AbortError') {
+              copyText(pageUrl).then(function () { shareButton.setAttribute('aria-label', 'Link copied'); })
+                .catch(function () { window.prompt('Copy this article link:', pageUrl); });
+            }
+          });
+        } else {
+          copyText(pageUrl).then(function () {
+            shareButton.setAttribute('aria-label', 'Link copied');
+            shareButton.title = 'Link copied';
+          }).catch(function () { window.prompt('Copy this article link:', pageUrl); });
+        }
+      });
+    }
+    if (copyButton && !copyButton.dataset.bound) {
+      copyButton.dataset.bound = 'true';
+      copyButton.addEventListener('click', function () {
+        copyText(pageUrl).then(function () {
+          copyButton.setAttribute('aria-label', 'Link copied');
+          copyButton.title = 'Link copied';
+        }).catch(function () { window.prompt('Copy this article link:', pageUrl); });
+      });
+    }
     var canonical = doc.querySelector('link[rel="canonical"]');
     if (canonical) canonical.href = pageUrl;
     var ogUrl = doc.querySelector('meta[property="og:url"]');
@@ -311,7 +348,8 @@
       breadcrumb.appendChild(blog);
       breadcrumb.appendChild(doc.createTextNode(' / ' + text(item.blog_title, 'Article')));
     }
-    updateShareLinks(item);\n    doc.title = text(item.blog_title, 'Article') + ' | Kakoola High School';
+    updateShareLinks(item);
+    doc.title = text(item.blog_title, 'Article') + ' | Kakoola High School';
     var meta = doc.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute('content', text(item.blog_description, 'News and stories from Kakoola High School.'));
   };
