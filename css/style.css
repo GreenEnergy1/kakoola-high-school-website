@@ -1115,3 +1115,17 @@ body.download-preview-open{overflow:hidden}
   }
   .sw-header .sw-nav a.is-active::after{content:none}
 }
+
+
+/* Legal pages: tighter vertical rhythm without changing spacing site-wide. */
+.legal-page .sw-section{padding-top:28px;padding-bottom:28px}
+.legal-page .sw-section.sw-first{padding-top:48px;padding-bottom:42px}
+.legal-page .sw-section .sw-row{row-gap:0}
+.legal-page .sw-section .sw-e-heading{margin-bottom:7px}
+.legal-page .sw-section .sw-e-heading .sw-h{margin-bottom:0}
+.legal-page .sw-section .sw-rich p{margin:0 0 8px;line-height:1.55}
+.legal-page .sw-section .sw-rich p:last-child{margin-bottom:0}
+@media(max-width:767px){
+  .legal-page .sw-section{padding-top:21px;padding-bottom:21px}
+  .legal-page .sw-section.sw-first{padding-top:36px;padding-bottom:30px}
+}
