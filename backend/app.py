@@ -100,8 +100,14 @@ def blog():
 def blog_post(slug):
     try:
         with db_connect() as db:
-            row = db.execute("""SELECT blog_id,slug,blog_title,blog_description,blog_content,posted_on,
-                                main_image_url,slider_images_urls,blog_tag FROM blog_table WHERE slug=? LIMIT 1""",
+            row = db.execute("""SELECT b.blog_id,b.slug,b.blog_title,b.blog_description,b.blog_content,b.posted_on,
+                                b.posted_by,b.main_image_url,b.slider_images_urls,b.blog_tag,
+                                s.s_name AS author_name,s.s_photo_url AS author_photo_url,
+                                a.user_name AS author_username,a.role AS author_role
+                                FROM blog_table b
+                                LEFT JOIN staff_table s ON s.staff_id=b.posted_by
+                                LEFT JOIN admin_table a ON a.staff_id=b.posted_by
+                                WHERE b.slug=? LIMIT 1""",
                              (slug,)).fetchone()
         return (jsonify({"ok": True, "data": dict(row)}), 200) if row else error("Article not found.", 404)
     except sqlite3.Error:
@@ -128,10 +134,15 @@ def downloads():
 
 @app.get(API + "/staff")
 def staff():
-    # Public directory fields only; no email, phone, admin flag or account data.
+    # Public directory fields only. Never expose contact details or account credentials.
     try:
-        return jsonify({"ok": True, "data": query_all("""SELECT staff_id,s_name,s_photo_url FROM staff_table
-            WHERE COALESCE(is_administrator,0)=0 ORDER BY s_name COLLATE NOCASE""")})
+        return jsonify({"ok": True, "data": query_all("""SELECT s.staff_id,s.s_name,s.s_photo_url,
+            CASE WHEN COALESCE(s.is_administrator,0)=1
+                 THEN COALESCE(a.role,'School Administration')
+                 ELSE 'Teaching Staff' END AS staff_role
+            FROM staff_table s
+            LEFT JOIN admin_table a ON a.staff_id=s.staff_id
+            ORDER BY COALESCE(s.is_administrator,0) DESC,s.s_name COLLATE NOCASE""")})
     except sqlite3.Error:
         app.logger.exception("Staff query failed")
         return error("The staff directory is temporarily unavailable.", 503)
