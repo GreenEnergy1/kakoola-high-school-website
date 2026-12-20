@@ -891,3 +891,42 @@ body.download-preview-open{overflow:hidden}
 }
 @media(max-width:991px){.team-directory-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px}}
 @media(max-width:767px){.team-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
+
+
+/* Team directory: retain separate Administration and Teachers sections. */
+.team-directory-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:30px 22px;
+  width:100%;
+}
+.team-directory-card{min-width:0;text-align:center}
+.team-directory-photo{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;aspect-ratio:4/5;overflow:hidden;
+  border-radius:14px;background:#edf1f7;color:#24458c;
+  font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.04em;
+}
+.team-directory-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.team-directory-photo.is-placeholder{border:1px solid #e2e7f0}
+.team-directory-name{margin:14px 0 4px;color:var(--c-heading);font-size:var(--type-base);font-weight:750}
+.team-directory-role{margin:0;color:var(--c-muted);font-size:var(--type-sm)}
+.team-directory-status{grid-column:1/-1;margin:0;color:var(--c-muted);font-size:var(--type-sm)}
+/* Author card follows the original master mockup's kh-author treatment. */
+.blog-author-byline.kh-author{
+  display:flex;gap:16px;align-items:center;
+  margin:30px 0 0;padding:20px;
+  border:0;border-radius:12px;background:#f7f8fb;
+}
+.blog-author-byline .kh-avatar{
+  display:flex;align-items:center;justify-content:center;
+  width:54px;height:54px;flex:0 0 54px;overflow:hidden;
+  border-radius:50%;object-fit:cover;background:#e2e7f0;
+  color:#24458c;font-size:17px;font-weight:800;
+}
+.blog-author-byline .kh-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.blog-author-byline .kh-avatar.is-placeholder{border:1px solid #d9e0eb}
+.blog-author-byline strong{display:block;margin-bottom:4px;color:#172c70;font-size:var(--type-sm)}
+.blog-author-byline p{margin:0;color:#758096;font-size:var(--type-xs);line-height:1.6}
+@media(max-width:991px){.team-directory-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:25px 18px}}
+@media(max-width:767px){.team-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
