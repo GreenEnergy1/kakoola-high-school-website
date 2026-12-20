@@ -53,11 +53,11 @@ h1,h2,h3,h4,h5,h6{margin:0}
 .sw-h1{font-size:var(--type-display);line-height:1.06;letter-spacing:-.03em}
 .sw-h2{font-size:var(--type-xl);line-height:1.12}
 .sw-h3{font-size:var(--type-xl)}
-.sw-h4{font-size:var(--type-display)}.sw-h5{font-size:var(--type-xl)}.sw-h6{font-size:var(--type-base)}
+.sw-h4{font-size:var(--type-lg)}.sw-h5{font-size:var(--type-lg)}.sw-h6{font-size:var(--type-base)}
 .sw-eyebrow{font-family:var(--f-body);font-size:var(--type-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-primary);line-height:1.4;margin-bottom:-6px}
 .sw-on-dark .sw-eyebrow{color:var(--c-accent)}
 .sw-bg-primary .sw-eyebrow{color:rgba(255,255,255,.8)}
-.sw-lead{font-family:var(--f-body);font-weight:400;font-size:var(--type-display);line-height:1.6;color:var(--c-text);letter-spacing:0;text-transform:none;text-wrap:pretty}
+.sw-lead{font-family:var(--f-body);font-weight:400;font-size:var(--type-lg);line-height:1.6;color:var(--c-text);letter-spacing:0;text-transform:none;text-wrap:pretty}
 .sw-h-link{color:inherit}
 .sw-rich{text-wrap:pretty}
 .sw-rich p+p,.sw-rich p+ul,.sw-rich ul+p,.sw-rich p+ol,.sw-rich ol+p{margin-top:.9em}
@@ -386,8 +386,8 @@ a.sw-gal-item:hover img{transform:scale(1.05)}
 .downloads-grid .sw-card-media{display:flex;align-items:center;justify-content:center;min-height:132px;padding:24px;background:var(--c-primary-soft);border-bottom:1px solid var(--c-border)}
 .downloads-grid .sw-download-icon{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:var(--c-card);color:var(--c-primary);font-size:var(--type-xl);font-weight:700;line-height:1;box-shadow:var(--sh-sm)}
 .downloads-grid .sw-card-body{padding:22px;gap:10px}
-.downloads-grid .sw-card-title{font-size:var(--type-xl)}
-.downloads-grid .download-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--c-muted);font-size:var(--type-xl)}
+.downloads-grid .sw-card-title{font-size:var(--type-lg)}
+.downloads-grid .download-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--c-muted);font-size:var(--type-sm)}
 .downloads-grid .download-meta span+span::before{content:"•";margin-right:8px;color:var(--c-border)}
 .downloads-grid .sw-more{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin-top:8px;padding:10px 16px;border-radius:999px;background:var(--c-primary);color:var(--c-primary-ink);font-size:var(--type-sm)}
 .downloads-grid .sw-more:hover{filter:brightness(1.08);text-decoration:none}
