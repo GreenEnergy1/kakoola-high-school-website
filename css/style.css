@@ -849,3 +849,45 @@ body.download-preview-open{overflow:hidden}
   .gallery-pagination{gap:6px;margin-top:24px}
   .gallery-pagination button{min-width:40px;min-height:40px;padding:7px 10px}
 }
+
+
+/* Dynamic staff directory, database-backed author byline and consistent Bootstrap share icons. */
+.team-directory-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:28px 22px;
+}
+.team-directory-card{min-width:0}
+.team-directory-card .sw-person{height:100%;text-align:center}
+.team-directory-card .sw-person-photo{overflow:hidden;border-radius:14px;background:var(--c-primary-soft)}
+.team-directory-card .sw-person-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.team-directory-card .sw-person-name{margin:14px 0 4px;font-size:var(--type-base);font-weight:750}
+.team-directory-card .sw-person-role{margin:0;color:var(--c-muted);font-size:var(--type-sm)}
+.team-directory-status{grid-column:1/-1;color:var(--c-muted);font-size:var(--type-sm)}
+.blog-author-byline{
+  display:flex;align-items:center;gap:13px;
+  margin:15px 0 22px;padding:13px 16px;
+  border:1px solid var(--c-border);border-radius:12px;
+  background:var(--c-primary-soft);
+}
+.blog-author-avatar{
+  width:48px;height:48px;flex:0 0 48px;
+  border-radius:50%;object-fit:cover;background:var(--c-card);
+}
+.blog-author-copy{display:flex;min-width:0;flex-direction:column;gap:3px}
+.blog-author-copy strong{color:var(--c-heading);font-size:var(--type-sm);font-weight:750}
+.blog-author-copy span{color:var(--c-muted);font-size:var(--type-xs)}
+#blog-post .sw-socials .sw-social{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;padding:0;border:1px solid var(--c-border);
+  border-radius:50%;background:var(--c-card);color:var(--c-text);
+  font-size:18px;line-height:1;text-decoration:none;cursor:pointer;
+}
+#blog-post .sw-socials .sw-social:hover{
+  border-color:var(--c-primary);background:var(--c-primary-soft);color:var(--c-primary);
+}
+#blog-post .sw-socials .sw-social:focus-visible{
+  outline:3px solid var(--c-primary);outline-offset:3px;
+}
+@media(max-width:991px){.team-directory-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px}}
+@media(max-width:767px){.team-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
