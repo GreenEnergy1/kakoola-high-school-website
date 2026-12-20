@@ -325,7 +325,7 @@
     if (ogDescription) ogDescription.content = text(item.blog_description, 'News and stories from Kakoola High School.');
   };
   var authorInitials = function (value) {
-    return text(value, 'Kakoola High School').trim().split(/\\s+/).slice(0, 2).map(function (part) {
+    return text(value, 'Kakoola High School').trim().split(/\s+/).slice(0, 2).map(function (part) {
       return part.charAt(0).toUpperCase();
     }).join('') || 'KH';
   };
