@@ -259,12 +259,27 @@
   };
   var parseImages = function (value) {
     if (!value) return [];
-    if (Array.isArray(value)) return value;
+    var normalize = function (entry) {
+      if (typeof entry === 'string') return entry.trim();
+      if (entry && typeof entry === 'object') {
+        return text(entry.url || entry.src || entry.image_url || entry.image || entry.file_url, '').trim();
+      }
+      return '';
+    };
+    if (Array.isArray(value)) return value.map(normalize).filter(Boolean);
+    var raw = String(value).trim();
+    if (!raw || raw === '[]' || raw === 'null') return [];
     try {
-      var parsed = JSON.parse(value);
-      if (Array.isArray(parsed)) return parsed;
+      var parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed.map(normalize).filter(Boolean);
+      if (parsed && typeof parsed === 'object') {
+        var entries = parsed.images || parsed.urls || parsed.items;
+        if (Array.isArray(entries)) return entries.map(normalize).filter(Boolean);
+        var single = normalize(parsed);
+        if (single) return [single];
+      }
     } catch (e) {}
-    return String(value).split(/[\n,]+/).map(function (v) { return v.trim(); }).filter(Boolean);
+    return raw.split(/[\n,;]+/).map(function (v) { return v.trim().replace(/^['"]|['"]$/g, ''); }).filter(Boolean);
   };
   var copyText = function (value) {
     if (navigator.clipboard && window.isSecureContext) {
@@ -398,6 +413,10 @@
     }
     var slider = main.querySelector('.sw-slider');
     var images = parseImages(item.slider_images_urls).map(safeUrl).filter(Boolean);
+    // The post's featured image is a useful first slide when no gallery URLs have been added yet.
+    var featuredImage = safeUrl(item.main_image_url);
+    if (!images.length && featuredImage) images = [featuredImage];
+    else if (featuredImage && images.indexOf(featuredImage) === -1) images.unshift(featuredImage);
     if (slider) {
       var sliderSection = slider.closest('.sw-e-slider');
       if (!images.length) {
