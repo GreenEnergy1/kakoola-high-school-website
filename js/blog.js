@@ -291,26 +291,20 @@
   var updateShareLinks = function (item) {
     var pageUrl = window.location.origin + window.location.pathname + window.location.search;
     var title = text(item.blog_title, 'Kakoola High School');
-    var shareButtons = doc.querySelectorAll('[data-share="system"]');
-    var copyButtons = doc.querySelectorAll('[data-copy-link]');
-    shareButtons.forEach(function (shareButton) {
-      if (shareButton.dataset.bound) return;
-      shareButton.dataset.bound = 'true';
-      shareButton.addEventListener('click', function () {
-        if (navigator.share) {
-          navigator.share({ title: title, text: title, url: pageUrl }).catch(function (error) {
-            if (error && error.name !== 'AbortError') {
-              copyText(pageUrl).then(function () { shareButton.title = 'Link copied'; })
-                .catch(function () { window.prompt('Copy this article link:', pageUrl); });
-            }
-          });
-        } else {
-          copyText(pageUrl).then(function () {
-            shareButton.title = 'Link copied';
-          }).catch(function () { window.prompt('Copy this article link:', pageUrl); });
-        }
-      });
+    var encodedUrl = encodeURIComponent(pageUrl);
+    var encodedTitle = encodeURIComponent(title);
+    var shareTargets = {
+      facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl,
+      x: 'https://twitter.com/intent/tweet?url=' + encodedUrl + '&text=' + encodedTitle,
+      whatsapp: 'https://api.whatsapp.com/send?text=' + encodedTitle + '%20' + encodedUrl,
+      reddit: 'https://www.reddit.com/submit?url=' + encodedUrl + '&title=' + encodedTitle,
+      telegram: 'https://t.me/share/url?url=' + encodedUrl + '&text=' + encodedTitle
+    };
+    Object.keys(shareTargets).forEach(function (network) {
+      var link = doc.querySelector('[data-share-network="' + network + '"]');
+      if (link) link.href = shareTargets[network];
     });
+    var copyButtons = doc.querySelectorAll('[data-copy-link]');
     copyButtons.forEach(function (copyButton) {
       if (copyButton.dataset.bound) return;
       copyButton.dataset.bound = 'true';
@@ -337,6 +331,27 @@
     if (!main) return;
     var heading = main.querySelector('.sw-e-heading h2');
     if (heading) heading.textContent = text(item.blog_title, 'Article');
+    var oldByline = main.querySelector('.blog-author-byline');
+    if (oldByline) oldByline.remove();
+    var byline = doc.createElement('div');
+    byline.className = 'blog-author-byline';
+    var avatar = doc.createElement('img');
+    avatar.className = 'blog-author-avatar';
+    avatar.src = safeUrl(item.author_photo_url) || 'assets/logo-a-2.png';
+    avatar.alt = '';
+    avatar.loading = 'lazy';
+    avatar.decoding = 'async';
+    var authorCopy = doc.createElement('div');
+    authorCopy.className = 'blog-author-copy';
+    var authorName = doc.createElement('strong');
+    authorName.textContent = text(item.author_name, 'Kakoola High School');
+    var authorRole = doc.createElement('span');
+    authorRole.textContent = text(item.author_role, 'School Administration');
+    authorCopy.appendChild(authorName);
+    authorCopy.appendChild(authorRole);
+    byline.appendChild(avatar);
+    byline.appendChild(authorCopy);
+    if (heading && heading.parentNode) heading.parentNode.insertBefore(byline, heading.nextSibling);
     var figure = main.querySelector('.sw-figure');
     if (figure) {
       var image = figure.querySelector('img');
