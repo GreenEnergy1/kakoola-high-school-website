@@ -195,8 +195,8 @@
   function apiCard(item, kind) {
     var col = doc.createElement('div');
     col.className = 'sw-col';
-    col.style.setProperty('--span', '4');
-    col.style.setProperty('--span-t', '6');
+    col.style.setProperty('--span', kind === 'blog' ? '6' : '4');
+    col.style.setProperty('--span-t', kind === 'blog' ? '6' : '6');
     col.style.setProperty('--span-m', '12');
     var article = doc.createElement('article');
     article.className = 'sw-card sw-card-shadow';
@@ -252,20 +252,39 @@
     col.appendChild(article);
     return col;
   }
-  function loadHomepageCollection(sectionSelector, endpoint, kind) {
-    var section = doc.querySelector(sectionSelector);
+  function populateEventRow(row, item) {
+    var heading = row.querySelector('.sw-e-heading h2');
+    if (heading) heading.textContent = item.event_title || 'School event';
+    var description = row.querySelector('.sw-e-text .sw-rich p');
+    if (description) description.textContent = item.event_description || '';
+    var image = row.querySelector('.sw-e-image img');
+    var imageUrl = safeMediaUrl(item.card_image_url);
+    if (image && imageUrl) {
+      image.src = imageUrl;
+      image.alt = item.event_title || 'School event';
+      image.loading = 'lazy';
+      image.decoding = 'async';
+    } else if (image) {
+      var imageColumn = image.closest('.sw-col');
+      if (imageColumn) imageColumn.remove();
+      var textColumn = row.querySelector('.sw-col');
+      if (textColumn) textColumn.style.setProperty('--span', '12');
+    }
+  }
+
+  function loadHomepageEvents() {
+    var section = doc.querySelector('#events');
     if (!section) return;
     var container = section.querySelector('.sw-container');
     if (!container) return;
     var rows = $$('.sw-row', container);
-    rows.slice(1).forEach(function (row) { row.remove(); });
-    var row = doc.createElement('div');
-    row.className = 'sw-row sw-gap-md sw-va-stretch';
+    var headingRow = rows[0];
+    var eventRows = rows.slice(1);
     var status = doc.createElement('p');
     status.className = 'sw-api-status';
-    status.textContent = 'Loading ' + (kind === 'event' ? 'school events' : 'school stories') + '…';
+    status.textContent = 'Loading school events…';
     container.appendChild(status);
-    fetch(endpoint, { headers: { Accept: 'application/json' } })
+    fetch('/api/v1/events', { headers: { Accept: 'application/json' } })
       .then(function (response) {
         if (!response.ok) throw new Error('Request failed');
         return response.json();
@@ -273,23 +292,65 @@
       .then(function (payload) {
         if (!payload || !payload.ok || !Array.isArray(payload.data)) throw new Error('Invalid API response');
         status.remove();
-        row.textContent = '';
-        payload.data.slice(0, 3).forEach(function (item) { row.appendChild(apiCard(item, kind)); });
+        var events = payload.data.slice(0, 3);
+        eventRows.forEach(function (row, index) {
+          if (events[index]) populateEventRow(row, events[index]);
+          else row.remove();
+        });
+        if (!events.length) {
+          var empty = doc.createElement('p');
+          empty.className = 'sw-api-status';
+          empty.textContent = 'There are no events to display right now.';
+          if (headingRow) headingRow.after(empty);
+          else container.appendChild(empty);
+        }
+      })
+      .catch(function () {
+        status.textContent = 'School events are temporarily unavailable. Please try again later.';
+        status.classList.add('is-error');
+      });
+  }
+
+  function loadHomepageBlog() {
+    var section = doc.querySelector('#blog');
+    if (!section) return;
+    var container = section.querySelector('.sw-container');
+    if (!container) return;
+    var rows = $$('.sw-row', container);
+    rows.slice(1).forEach(function (row) { row.remove(); });
+    var row = doc.createElement('div');
+    row.className = 'sw-row sw-gap-md sw-va-stretch homepage-latest-posts';
+    var status = doc.createElement('p');
+    status.className = 'sw-api-status';
+    status.textContent = 'Loading school stories…';
+    container.appendChild(status);
+    fetch('/api/v1/blog', { headers: { Accept: 'application/json' } })
+      .then(function (response) {
+        if (!response.ok) throw new Error('Request failed');
+        return response.json();
+      })
+      .then(function (payload) {
+        if (!payload || !payload.ok || !Array.isArray(payload.data)) throw new Error('Invalid API response');
+        status.remove();
+        payload.data.slice(0, 2).forEach(function (item) {
+          row.appendChild(apiCard(item, 'blog'));
+        });
         if (!payload.data.length) {
           var empty = doc.createElement('p');
           empty.className = 'sw-api-status';
-          empty.textContent = kind === 'event' ? 'There are no events to display right now.' : 'New stories will appear here soon.';
+          empty.textContent = 'New stories will appear here soon.';
           row.appendChild(empty);
         }
         container.appendChild(row);
       })
       .catch(function () {
-        status.textContent = 'This content is temporarily unavailable. Please try again later.';
+        status.textContent = 'School stories are temporarily unavailable. Please try again later.';
         status.classList.add('is-error');
       });
   }
-  loadHomepageCollection('#events', '/api/v1/events', 'event');
-  loadHomepageCollection('#blog', '/api/v1/blog', 'blog');
+
+  loadHomepageEvents();
+  loadHomepageBlog();
 
   // Footer year stays current even if the site is never re-exported.
   $$('.sw-copy').forEach(function (el) {
