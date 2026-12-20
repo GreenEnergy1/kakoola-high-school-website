@@ -933,6 +933,7 @@ body.download-preview-open{overflow:hidden}
 
 
 /* Mobile navigation: right-side off-canvas drawer. */
+.sw-nav-backdrop{display:none}
 @media (max-width:991px){
   .sw-header.sw-nav-open{z-index:100}
   .sw-header .sw-nav{
