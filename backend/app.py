@@ -90,7 +90,7 @@ def events():
 def blog():
     try:
         data = query_all("""SELECT blog_id,slug,blog_title,blog_description,posted_on,main_image_url,slider_images_urls,blog_tag
-                            FROM blog_table ORDER BY posted_on DESC""")
+                            FROM blog_table ORDER BY posted_on DESC, blog_id DESC""")
         return jsonify({"ok": True, "data": data})
     except sqlite3.Error:
         app.logger.exception("Blog query failed")
