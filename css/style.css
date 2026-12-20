@@ -413,3 +413,16 @@ a.sw-gal-item:hover img{transform:scale(1.05)}
 .blog-archive-grid .archive-card-date{display:block;margin-top:8px;color:var(--c-muted);font-size:var(--type-sm)}
 @media(max-width:991px){.blog-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}}
 @media(max-width:767px){.blog-archive-grid{grid-template-columns:1fr;gap:20px}}
+
+
+/* Tighter spacing for blog cards and the archive. */
+.x-stvcxaad7h .sw-row{column-gap:24px;row-gap:20px}
+.x-stvcxaad7h .sw-row+.sw-row{margin-top:28px}
+.x-stvcxaad7h .latest-post-card,
+#blog-post .latest-post-card{margin-bottom:7px;padding:13px 15px}
+.blog-archive-grid{gap:18px 16px}
+@media(max-width:991px){.blog-archive-grid{gap:16px 14px}}
+@media(max-width:767px){
+  .x-stvcxaad7h .sw-row+.sw-row{margin-top:24px}
+  .blog-archive-grid{gap:16px}
+}
