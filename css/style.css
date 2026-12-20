@@ -930,3 +930,89 @@ body.download-preview-open{overflow:hidden}
 .blog-author-byline p{margin:0;color:#758096;font-size:var(--type-xs);line-height:1.6}
 @media(max-width:991px){.team-directory-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:25px 18px}}
 @media(max-width:767px){.team-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
+
+
+/* Mobile navigation: right-side off-canvas drawer. */
+@media (max-width:991px){
+  .sw-header.sw-nav-open{z-index:100}
+  .sw-header .sw-nav{
+    display:flex;
+    position:fixed;
+    top:0;
+    right:0;
+    bottom:0;
+    left:auto;
+    width:min(88vw,390px);
+    height:100vh;
+    height:100dvh;
+    max-height:100vh;
+    max-height:100dvh;
+    padding:88px 26px 30px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:24px;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    background:var(--hbg,var(--c-bg));
+    border:0;
+    border-left:1px solid var(--c-border);
+    box-shadow:-18px 0 48px rgba(15,23,42,.18);
+    transform:translate3d(105%,0,0);
+    visibility:hidden;
+    pointer-events:none;
+    transition:transform .32s cubic-bezier(.22,.8,.24,1),visibility .32s;
+    z-index:2;
+  }
+  .sw-header.sw-nav-open .sw-nav{
+    transform:translate3d(0,0,0);
+    visibility:visible;
+    pointer-events:auto;
+  }
+  .sw-header .sw-nav ul{
+    width:100%;
+    flex-direction:column;
+    align-items:stretch;
+    gap:5px;
+  }
+  .sw-header .sw-nav li{width:100%}
+  .sw-header .sw-nav a{
+    padding:13px 12px;
+    border-radius:10px;
+    font-size:var(--type-base);
+    opacity:1;
+    color:var(--c-heading);
+  }
+  .sw-header .sw-nav a.is-active{
+    color:var(--c-primary);
+    background:var(--c-primary-soft);
+  }
+  .sw-header .sw-nav-cta{display:block;margin-top:auto}
+  .sw-header .sw-nav-cta .sw-btn{width:100%;justify-content:center}
+  .sw-header .sw-header-actions{position:relative;z-index:4}
+  .sw-header .sw-burger{position:relative;z-index:4}
+  .sw-header.sw-nav-open .sw-burger{color:var(--c-heading)}
+  .sw-nav-backdrop{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    display:block;
+    width:100%;
+    height:100%;
+    padding:0;
+    border:0;
+    background:rgba(10,16,28,.48);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .28s ease,visibility .28s ease;
+    cursor:pointer;
+  }
+  .sw-header.sw-nav-open .sw-nav-backdrop{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .sw-header .sw-nav,.sw-nav-backdrop{transition:none!important}
+}
