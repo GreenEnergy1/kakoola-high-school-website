@@ -13,6 +13,7 @@ import uuid
 ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = ROOT / "kakoola.db"
 TARGET_COUNT = 50
+DEMO_NAMESPACE = uuid.UUID("9b2f1e90-10d1-4a3e-91e7-4b1e3b3f12c0")
 
 
 def main():
@@ -26,50 +27,54 @@ def main():
             raise SystemExit("staff_table was not found in kakoola.db")
 
         columns = {row["name"]: row for row in info}
-        required = {"staff_id", "s_name", "is_administrator", "s_phone", "s_email", "s_photo_url"}
+        required = {"staff_id", "s_name", "is_administrator", "s_email"}
         missing = required - set(columns)
         if missing:
             raise SystemExit("staff_table is missing columns: " + ", ".join(sorted(missing)))
 
-        staff_id_info = columns["staff_id"]
-        staff_id_type = (staff_id_info["type"] or "").upper()
-        staff_id_is_integer_pk = bool(staff_id_info["pk"]) and "INT" in staff_id_type
-        staff_id_has_default = staff_id_info["dflt_value"] is not None
-        insert_columns = ["s_name", "is_administrator", "s_phone", "s_email", "s_photo_url"]
-        if not staff_id_is_integer_pk and not staff_id_has_default:
-            insert_columns.insert(0, "staff_id")
-
-        quoted = ",".join('"' + name + '"' for name in insert_columns)
-        placeholders = ",".join("?" for _ in insert_columns)
-        sql = f'INSERT OR IGNORE INTO staff_table ({quoted}) VALUES ({placeholders})'
-
-        next_integer_id = 1
-        if "INT" in staff_id_type:
-            maximum = db.execute('SELECT MAX("staff_id") FROM staff_table').fetchone()[0]
-            next_integer_id = (maximum or 0) + 1
-
+        # Add only the missing records. The email column is NOT NULL in the
+        # current schema, so every demo row gets a reserved .test address.
         added = 0
-        for number in range(1, TARGET_COUNT + 1):
-            name = f"Demo Staff {number:02d}"
-            exists = db.execute('SELECT 1 FROM staff_table WHERE s_name=? LIMIT 1', (name,)).fetchone()
-            if exists:
-                continue
+        while db.execute("SELECT COUNT(*) FROM staff_table").fetchone()[0] < TARGET_COUNT:
+            number = 1
+            while True:
+                name = f"Demo Staff {number:02d}"
+                email = f"demo.staff.{number:02d}@example.test"
+                existing = db.execute(
+                    "SELECT 1 FROM staff_table WHERE s_name=? OR s_email=? LIMIT 1",
+                    (name, email),
+                ).fetchone()
+                if not existing:
+                    break
+                number += 1
+
             values = {
-                "staff_id": next_integer_id if "INT" in staff_id_type else uuid.uuid4().hex,
+                "staff_id": str(uuid.uuid5(DEMO_NAMESPACE, name)),
                 "s_name": name,
                 "is_administrator": 0,
-                "s_phone": None,
-                "s_email": None,
-                "s_photo_url": None,
+                "s_email": email,
             }
-            db.execute(sql, tuple(values[column] for column in insert_columns))
-            added += db.execute("SELECT changes()").fetchone()[0]
-            if "INT" in staff_id_type:
-                next_integer_id += 1
-            if db.execute("SELECT COUNT(*) FROM staff_table").fetchone()[0] >= TARGET_COUNT:
-                break
+            if "s_phone" in columns:
+                values["s_phone"] = None
+            if "s_photo_url" in columns:
+                values["s_photo_url"] = None
+
+            insert_columns = list(values)
+            quoted = ",".join('"' + column + '"' for column in insert_columns)
+            placeholders = ",".join("?" for _ in insert_columns)
+            try:
+                db.execute(
+                    f'INSERT INTO staff_table ({quoted}) VALUES ({placeholders})',
+                    tuple(values[column] for column in insert_columns),
+                )
+            except sqlite3.IntegrityError as exc:
+                raise SystemExit(
+                    f"Could not add {name}; database constraint rejected the row: {exc}"
+                ) from exc
+            added += 1
 
         total = db.execute("SELECT COUNT(*) FROM staff_table").fetchone()[0]
+        db.commit()
         print(f"Added {added} demo staff records. staff_table now contains {total} records.")
 
 
