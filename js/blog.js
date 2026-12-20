@@ -413,10 +413,6 @@
     }
     var slider = main.querySelector('.sw-slider');
     var images = parseImages(item.slider_images_urls).map(safeUrl).filter(Boolean);
-    // The post's featured image is a useful first slide when no gallery URLs have been added yet.
-    var featuredImage = safeUrl(item.main_image_url);
-    if (!images.length && featuredImage) images = [featuredImage];
-    else if (featuredImage && images.indexOf(featuredImage) === -1) images.unshift(featuredImage);
     if (slider) {
       var sliderSection = slider.closest('.sw-e-slider');
       if (!images.length) {
