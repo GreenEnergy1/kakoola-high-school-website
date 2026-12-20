@@ -936,6 +936,9 @@ body.download-preview-open{overflow:hidden}
 .sw-nav-backdrop{display:none}
 @media (max-width:991px){
   .sw-header.sw-nav-open{z-index:100}
+  /* The header container creates its own stacking context (z-index:1).
+     Keep it above the backdrop so the drawer and hamburger remain tappable. */
+  .sw-header .sw-header-inner{position:relative;z-index:2}
   .sw-header .sw-nav{
     display:flex;
     position:fixed;
@@ -962,7 +965,7 @@ body.download-preview-open{overflow:hidden}
     visibility:hidden;
     pointer-events:none;
     transition:transform .32s cubic-bezier(.22,.8,.24,1),visibility .32s;
-    z-index:2;
+    z-index:10;
   }
   .sw-header.sw-nav-open .sw-nav{
     transform:translate3d(0,0,0);
