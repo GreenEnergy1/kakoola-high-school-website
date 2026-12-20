@@ -113,14 +113,46 @@
       return item && item.slug && item.slug !== excludedSlug;
     }).slice(0, 7);
     var anchor = sidebar.querySelector('.sw-e-button, .sw-button, a[href="blog.html"]');
-    latest.forEach(function (item) {
+    latest.forEach(function (item, index) {
       var card = doc.createElement('a');
       card.className = 'latest-post-card';
       card.href = articleUrl(item);
+      card.setAttribute('aria-label', 'Read: ' + text(item.blog_title, 'School story'));
+
+      var number = doc.createElement('span');
+      number.className = 'latest-post-card-number';
+      number.setAttribute('aria-hidden', 'true');
+      number.textContent = String(index + 1).padStart(2, '0');
+
+      var content = doc.createElement('span');
+      content.className = 'latest-post-card-content';
       var title = doc.createElement('span');
       title.className = 'latest-post-card-title';
       title.textContent = text(item.blog_title, 'Read article');
-      card.appendChild(title);
+      content.appendChild(title);
+
+      var meta = doc.createElement('span');
+      meta.className = 'latest-post-card-meta';
+      var category = doc.createElement('span');
+      category.className = 'latest-post-card-category';
+      category.textContent = text(item.blog_tag, 'School news');
+      meta.appendChild(category);
+      if (item.posted_on) {
+        var date = doc.createElement('span');
+        date.className = 'latest-post-card-date';
+        date.textContent = dateText(item.posted_on);
+        meta.appendChild(date);
+      }
+      content.appendChild(meta);
+
+      var arrow = doc.createElement('span');
+      arrow.className = 'latest-post-card-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '↗';
+
+      card.appendChild(number);
+      card.appendChild(content);
+      card.appendChild(arrow);
       if (anchor && anchor.parentNode === sidebar) sidebar.insertBefore(card, anchor);
       else sidebar.appendChild(card);
     });
