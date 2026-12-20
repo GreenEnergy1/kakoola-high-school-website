@@ -18,6 +18,51 @@
     parent.appendChild(node);
     return node;
   }
+
+  var previewModal;
+  function ensurePreviewModal() {
+    if (previewModal) return previewModal;
+    previewModal = document.createElement('div');
+    previewModal.className = 'download-preview-modal';
+    previewModal.setAttribute('role', 'dialog');
+    previewModal.setAttribute('aria-modal', 'true');
+    previewModal.setAttribute('aria-labelledby', 'download-preview-title');
+    previewModal.setAttribute('aria-hidden', 'true');
+    previewModal.innerHTML =
+      '<div class="download-preview-backdrop" data-preview-close></div>' +
+      '<div class="download-preview-panel">' +
+        '<div class="download-preview-header">' +
+          '<h2 id="download-preview-title">Document preview</h2>' +
+          '<button type="button" class="download-preview-close" aria-label="Close preview" data-preview-close>&times;</button>' +
+        '</div>' +
+        '<div class="download-preview-frame-wrap"><iframe class="download-preview-frame" title="Document preview"></iframe></div>' +
+      '</div>';
+    document.body.appendChild(previewModal);
+    previewModal.querySelectorAll('[data-preview-close]').forEach(function (button) {
+      button.addEventListener('click', closePreview);
+    });
+    return previewModal;
+  }
+  function openPreview(url, title) {
+    var modal = ensurePreviewModal();
+    modal.querySelector('#download-preview-title').textContent = title;
+    modal.querySelector('iframe').src = url;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('download-preview-open');
+    modal.querySelector('.download-preview-close').focus();
+  }
+  function closePreview() {
+    if (!previewModal) return;
+    previewModal.classList.remove('is-open');
+    previewModal.setAttribute('aria-hidden', 'true');
+    previewModal.querySelector('iframe').src = 'about:blank';
+    document.body.classList.remove('download-preview-open');
+  }
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && previewModal && previewModal.classList.contains('is-open')) closePreview();
+  });
+
   function makeCard(item) {
     var url = safeUrl(item.file_url);
     if (!url) return null;
@@ -67,13 +112,14 @@
     var actions = document.createElement('div');
     actions.className = 'download-actions';
 
-    var preview = document.createElement('a');
+    var preview = document.createElement('button');
     preview.className = 'download-preview';
-    preview.href = url;
-    preview.target = '_blank';
-    preview.rel = 'noopener noreferrer';
+    preview.type = 'button';
     preview.textContent = 'Preview';
     preview.setAttribute('aria-label', 'Preview ' + (item.file_title || 'school document'));
+    preview.addEventListener('click', function () {
+      openPreview(url, item.file_title || 'School document');
+    });
     actions.appendChild(preview);
 
     var link = document.createElement('a');
