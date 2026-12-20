@@ -426,3 +426,58 @@ a.sw-gal-item:hover img{transform:scale(1.05)}
   .x-stvcxaad7h .sw-row+.sw-row{margin-top:24px}
   .blog-archive-grid{gap:16px}
 }
+
+
+/* Identical compact sidebar treatment on the blog index and article pages. */
+.x-stvcxaad7h .sw-col.sw-bordered,
+#blog-post .sw-col.sw-bordered{
+  padding:16px;
+  gap:5px;
+}
+.x-stvcxaad7h .sw-col.sw-bordered .sw-e-heading,
+#blog-post .sw-col.sw-bordered .sw-e-heading{
+  margin:0 0 3px;
+}
+.x-stvcxaad7h .latest-post-card,
+#blog-post .latest-post-card{
+  display:flex;
+  align-items:center;
+  width:100%;
+  box-sizing:border-box;
+  margin:0 0 3px;
+  padding:10px 12px;
+  gap:0;
+  border:1px solid var(--c-border);
+  border-radius:var(--radius);
+  background:var(--c-card);
+  color:var(--c-text);
+  text-decoration:none;
+  line-height:1.4;
+  transition:border-color .2s ease,background .2s ease,transform .2s ease;
+}
+.x-stvcxaad7h .latest-post-card:hover,
+#blog-post .latest-post-card:hover{
+  border-color:var(--c-primary);
+  background:var(--c-primary-soft);
+  transform:translateY(-1px);
+  text-decoration:none;
+}
+.x-stvcxaad7h .latest-post-card-title,
+#blog-post .latest-post-card-title{
+  display:block;
+  font-size:var(--type-sm);
+  font-weight:700;
+  line-height:1.4;
+}
+.x-stvcxaad7h .latest-post-empty,
+#blog-post .latest-post-empty{
+  margin:0;
+  color:var(--c-muted);
+  font-size:var(--type-sm);
+}
+@media(max-width:767px){
+  .x-stvcxaad7h .sw-col.sw-bordered,
+  #blog-post .sw-col.sw-bordered{padding:13px;gap:4px}
+  .x-stvcxaad7h .latest-post-card,
+  #blog-post .latest-post-card{padding:9px 11px;margin-bottom:2px}
+}
