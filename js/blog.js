@@ -27,6 +27,14 @@
         return payload.data;
       });
   };
+  var newestFirst = function (items) {
+    return (items || []).slice().sort(function (a, b) {
+      var dateA = Date.parse(a.posted_on || '') || 0;
+      var dateB = Date.parse(b.posted_on || '') || 0;
+      if (dateA !== dateB) return dateB - dateA;
+      return (Number(b.blog_id) || 0) - (Number(a.blog_id) || 0);
+    });
+  };
   var articleUrl = function (item) {
     return 'blog-post.html?slug=' + encodeURIComponent(item.slug || '');
   };
@@ -101,9 +109,9 @@
     var heading = sidebar.querySelector('.sw-e-heading h3, h3');
     if (heading) heading.textContent = 'Latest posts';
     Array.prototype.slice.call(sidebar.querySelectorAll('.sw-e-text, .sw-e-divider, .latest-post-card, .latest-post-empty')).forEach(function (node) { node.remove(); });
-    var latest = (items || []).filter(function (item) {
+    var latest = newestFirst(items).filter(function (item) {
       return item && item.slug && item.slug !== excludedSlug;
-    }).slice(0, 5);
+    }).slice(0, 7);
     var anchor = sidebar.querySelector('.sw-e-button, .sw-button, a[href="blog.html"]');
     latest.forEach(function (item) {
       var card = doc.createElement('a');
@@ -112,11 +120,7 @@
       var title = doc.createElement('span');
       title.className = 'latest-post-card-title';
       title.textContent = text(item.blog_title, 'Read article');
-      var action = doc.createElement('span');
-      action.className = 'latest-post-card-action';
-      action.textContent = 'Read story';
       card.appendChild(title);
-      card.appendChild(action);
       if (anchor && anchor.parentNode === sidebar) sidebar.insertBefore(card, anchor);
       else sidebar.appendChild(card);
     });
@@ -131,6 +135,7 @@
   var renderListing = function (items) {
     var section = doc.querySelector('.x-stvcxaad7h');
     if (!section) return;
+    items = newestFirst(items).slice(0, 5);
     var cards = Array.prototype.slice.call(section.querySelectorAll('.sw-card'));
     if (!items.length) {
       showStatus(section.querySelector('.sw-container') || section, 'New stories will appear here soon.');
@@ -143,6 +148,66 @@
 
     renderSidebar(section, items, '');
 
+  };
+  var renderArchive = function (items) {
+    var section = doc.querySelector('.x-sa8f92col2');
+    if (!section) return;
+    var container = section.querySelector('.sw-container');
+    if (!container) return;
+    var grid = container.querySelector('.blog-archive-grid');
+    if (!grid) {
+      grid = doc.createElement('div');
+      grid.className = 'blog-archive-grid';
+      container.textContent = '';
+      container.appendChild(grid);
+    }
+    grid.textContent = '';
+    var articles = newestFirst(items);
+    if (!articles.length) {
+      showStatus(grid, 'No articles have been published yet.');
+      return;
+    }
+    articles.forEach(function (item) {
+      if (!item || !item.slug) return;
+      var card = doc.createElement('a');
+      card.className = 'sw-card sw-card-shadow archive-card';
+      card.href = articleUrl(item);
+      var imageUrl = safeUrl(item.main_image_url);
+      if (imageUrl) {
+        var media = doc.createElement('div');
+        media.className = 'sw-card-media';
+        var image = doc.createElement('img');
+        image.src = imageUrl;
+        image.alt = text(item.blog_title, 'Kakoola High School story');
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        media.appendChild(image);
+        card.appendChild(media);
+      }
+      var body = doc.createElement('div');
+      body.className = 'sw-card-body';
+      if (item.blog_tag) {
+        var tag = doc.createElement('span');
+        tag.className = 'sw-tag';
+        tag.textContent = item.blog_tag;
+        body.appendChild(tag);
+      }
+      var title = doc.createElement('h2');
+      title.className = 'sw-card-title';
+      title.textContent = text(item.blog_title, 'School story');
+      body.appendChild(title);
+      var description = doc.createElement('p');
+      description.textContent = text(item.blog_description);
+      body.appendChild(description);
+      if (item.posted_on) {
+        var date = doc.createElement('span');
+        date.className = 'archive-card-date';
+        date.textContent = dateText(item.posted_on);
+        body.appendChild(date);
+      }
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
   };
   var parseImages = function (value) {
     if (!value) return [];
@@ -370,9 +435,12 @@
       .catch(function (err) { if (section) showStatus(section, err.message, true); });
   };
 
-  if (doc.querySelector('.x-stvcxaad7h')) {
-    getArticles().then(renderListing).catch(function () {
-      var section = doc.querySelector('.x-stvcxaad7h');
+  if (doc.querySelector('.x-stvcxaad7h') || doc.querySelector('.x-sa8f92col2')) {
+    getArticles().then(function (articles) {
+      if (doc.querySelector('.x-stvcxaad7h')) renderListing(articles);
+      if (doc.querySelector('.x-sa8f92col2')) renderArchive(articles);
+    }).catch(function () {
+      var section = doc.querySelector('.x-stvcxaad7h, .x-sa8f92col2');
       if (section) showStatus(section.querySelector('.sw-container') || section, 'Blog stories are temporarily unavailable. Please try again later.', true);
     });
   }
