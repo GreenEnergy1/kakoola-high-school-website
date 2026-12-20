@@ -19,6 +19,15 @@
     backdrop.setAttribute('aria-label', 'Close navigation menu');
     backdrop.setAttribute('tabindex', '-1');
     header.appendChild(backdrop);
+    var closeButton = nav && nav.querySelector('.sw-nav-close');
+    if (nav && !closeButton) {
+      closeButton = doc.createElement('button');
+      closeButton.type = 'button';
+      closeButton.className = 'sw-nav-close';
+      closeButton.setAttribute('aria-label', 'Close navigation menu');
+      closeButton.innerHTML = '<span aria-hidden="true">&times;</span>';
+      nav.insertBefore(closeButton, nav.firstChild);
+    }
 
     var setOpen = function (open) {
       header.classList.toggle('sw-nav-open', open);
@@ -29,21 +38,22 @@
       if (open) {
         previousFocus = doc.activeElement;
         doc.body.style.overflow = 'hidden';
-        var firstLink = nav && nav.querySelector('a');
-        if (firstLink) window.requestAnimationFrame(function () { firstLink.focus(); });
+        var firstControl = closeButton || (nav && nav.querySelector('a'));
+        if (firstControl) window.requestAnimationFrame(function () { firstControl.focus(); });
       } else {
         doc.body.style.overflow = '';
         if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
       }
     };
     if (burger) burger.addEventListener('click', function () { setOpen(!header.classList.contains('sw-nav-open')); });
+    if (closeButton) closeButton.addEventListener('click', function () { setOpen(false); });
     backdrop.addEventListener('click', function () { setOpen(false); });
     $$('.sw-nav a', header).forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
     doc.addEventListener('keydown', function (e) {
       if (!header.classList.contains('sw-nav-open')) return;
       if (e.key === 'Escape') { setOpen(false); return; }
       if (e.key === 'Tab' && nav) {
-        var focusable = $$('.sw-nav a, .sw-nav button, .sw-burger', header).filter(function (el) {
+        var focusable = $('.sw-nav-close, .sw-nav a, .sw-nav button, .sw-burger', header).filter(function (el) {
           return !el.hasAttribute('disabled') && el.offsetParent !== null;
         });
         if (!focusable.length) return;
