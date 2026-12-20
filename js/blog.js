@@ -163,15 +163,37 @@
     if (!section) return;
     var orderedItems = newestFirst(items);
     renderSidebar(section, orderedItems, '', 'Latest posts');
-    items = orderedItems.slice(0, 5);
-    var cards = Array.prototype.slice.call(section.querySelectorAll('.sw-card'));
-    if (!items.length) {
+    var featuredItem = orderedItems[0];
+    var extraItems = orderedItems.slice(1, 7);
+    var rows = Array.prototype.slice.call(section.querySelectorAll('.sw-row'));
+    var featuredRow = section.querySelector('.sw-row.x-rc95zpkplh') || rows[0];
+    var headingRow = section.querySelector('.sw-row.x-r8s1wqea06');
+    var existingCards = Array.prototype.slice.call(section.querySelectorAll('.sw-card'));
+    if (!featuredItem) {
       showStatus(section.querySelector('.sw-container') || section, 'New stories will appear here soon.');
       return;
     }
-    cards.forEach(function (card, index) {
-      if (items[index]) setCard(card, items[index]);
-      else card.closest('.sw-el') ? card.closest('.sw-el').remove() : card.remove();
+    if (existingCards[0]) setCard(existingCards[0], featuredItem);
+
+    var extraTemplate = existingCards[1] || existingCards[0];
+    rows.forEach(function (row) {
+      if (row !== featuredRow && row !== headingRow) row.remove();
+    });
+    var grid = section.querySelector('.blog-extra-grid');
+    if (!grid) {
+      grid = doc.createElement('div');
+      grid.className = 'blog-extra-grid';
+      if (headingRow && headingRow.parentNode) headingRow.parentNode.insertBefore(grid, headingRow.nextSibling);
+      else if (featuredRow && featuredRow.parentNode) featuredRow.parentNode.insertBefore(grid, featuredRow.nextSibling);
+      else (section.querySelector('.sw-container') || section).appendChild(grid);
+    }
+    grid.textContent = '';
+    extraItems.forEach(function (item) {
+      var card = extraTemplate.cloneNode(true);
+      card.className = 'sw-card sw-card-shadow blog-extra-card';
+      card.removeAttribute('id');
+      setCard(card, item);
+      grid.appendChild(card);
     });
 
   };
