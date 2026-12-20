@@ -481,3 +481,18 @@ a.sw-gal-item:hover img{transform:scale(1.05)}
   .x-stvcxaad7h .latest-post-card,
   #blog-post .latest-post-card{padding:9px 11px;margin-bottom:2px}
 }
+
+
+/* Keep both blog sidebars visible while their content columns scroll. */
+.x-stvcxaad7h .sw-col.sw-bordered,
+#blog-post .sw-col.sw-bordered{
+  position:sticky;
+  top:calc(var(--header-h) + 16px);
+  align-self:start;
+}
+@media(max-width:767px){
+  .x-stvcxaad7h .sw-col.sw-bordered,
+  #blog-post .sw-col.sw-bordered{
+    position:static;
+  }
+}
