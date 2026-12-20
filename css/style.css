@@ -785,3 +785,23 @@ a.sw-gal-item:hover img{transform:scale(1.05)}
   text-decoration:none;
 }
 
+
+
+/* Download Center document preview modal. */
+body.download-preview-open{overflow:hidden}
+.download-preview-modal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:24px}
+.download-preview-modal.is-open{display:flex}
+.download-preview-backdrop{position:absolute;inset:0;background:rgba(10,15,25,.72);backdrop-filter:blur(5px)}
+.download-preview-panel{position:relative;z-index:1;display:flex;flex-direction:column;width:min(100%,1050px);height:min(88vh,820px);overflow:hidden;border:1px solid var(--c-border);border-radius:18px;background:var(--c-card);box-shadow:0 24px 80px rgba(0,0,0,.3)}
+.download-preview-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 20px;border-bottom:1px solid var(--c-border)}
+.download-preview-header h2{min-width:0;overflow:hidden;color:var(--c-heading);font-size:var(--type-lg);font-weight:750;text-overflow:ellipsis;white-space:nowrap}
+.download-preview-close{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid var(--c-border);border-radius:50%;background:var(--c-surface);color:var(--c-text);font-size:25px;line-height:1;cursor:pointer}
+.download-preview-frame-wrap{flex:1;min-height:0;background:var(--c-surface)}
+.download-preview-frame{display:block;width:100%;height:100%;border:0;background:white}
+.downloads-grid .download-preview{font:inherit;cursor:pointer}
+.downloads-grid .download-preview:focus-visible,.download-preview-close:focus-visible{outline:3px solid var(--c-primary);outline-offset:3px}
+@media(max-width:767px){
+  .download-preview-modal{padding:10px}
+  .download-preview-panel{width:100%;height:92vh;border-radius:12px}
+  .download-preview-header{padding:12px 14px}
+}
