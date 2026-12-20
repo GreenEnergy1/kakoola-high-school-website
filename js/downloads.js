@@ -22,7 +22,10 @@
     var url = safeUrl(item.file_url);
     if (!url) return null;
     var col = document.createElement('div');
-    col.className = 'sw-col';
+    col.className = 'sw-col downloads-grid-item';
+    col.style.setProperty('--span', '4');
+    col.style.setProperty('--span-t', '6');
+    col.style.setProperty('--span-m', '12');
     var wrapper = document.createElement('div');
     wrapper.className = 'sw-el sw-e-card';
     var card = document.createElement('article');
@@ -40,10 +43,27 @@
     addText(body, 'span', 'sw-tag', item.publication_type || item.file_type || 'Download');
     addText(body, 'h3', 'sw-card-title', item.file_title || 'School document');
     if (item.file_description) addText(body, 'p', '', item.file_description);
-    var metadata = [];
-    if (item.date_posted) metadata.push(String(item.date_posted));
-    if (item.file_size) metadata.push(String(item.file_size));
-    if (metadata.length) addText(body, 'p', 'sw-card-date', metadata.join(' · '));
+    var metadata = document.createElement('div');
+    metadata.className = 'download-meta';
+    if (item.date_posted) {
+      var date = new Date(String(item.date_posted).replace(' ', 'T'));
+      var dateLabel = isNaN(date.getTime())
+        ? String(item.date_posted)
+        : date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+      addText(metadata, 'span', 'download-meta-date', dateLabel);
+    }
+    if (item.file_size != null && item.file_size !== '') {
+      var size = Number(item.file_size);
+      var sizeLabel = String(item.file_size);
+      if (Number.isFinite(size) && size >= 0) {
+        var units = ['B', 'KB', 'MB', 'GB'];
+        var unit = 0;
+        while (size >= 1024 && unit < units.length - 1) { size /= 1024; unit++; }
+        sizeLabel = (unit === 0 ? size : size.toFixed(size >= 10 ? 0 : 1)) + ' ' + units[unit];
+      }
+      addText(metadata, 'span', 'download-meta-size', sizeLabel);
+    }
+    if (metadata.childNodes.length) body.appendChild(metadata);
     var link = document.createElement('a');
     link.className = 'sw-more';
     link.href = url;
@@ -56,6 +76,8 @@
     col.appendChild(wrapper);
     return col;
   }
+
+  row.classList.add('downloads-grid');
 
   var status = document.createElement('p');
   status.className = 'sw-api-status';
