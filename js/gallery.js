@@ -161,8 +161,17 @@
     .then(function (payload) {
       if (!payload || !payload.ok || !Array.isArray(payload.data)) throw new Error('Invalid gallery response');
       var items = payload.data.filter(function (item) { return item && safeUrl(item.img_url); });
-      renderSlider(items.filter(isSliderImage));
-      renderGalleries(items);
+      // API order is newest first. The slider always features the seven newest
+      // records; gallery blocks are shuffled independently on every page load.
+      renderSlider(items.slice(0, 7));
+      var shuffled = items.slice();
+      for (var i = shuffled.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var swap = shuffled[i];
+        shuffled[i] = shuffled[j];
+        shuffled[j] = swap;
+      }
+      renderGalleries(shuffled);
     })
     .catch(function () {
       showMessage(section.querySelector('.sw-container') || section,
