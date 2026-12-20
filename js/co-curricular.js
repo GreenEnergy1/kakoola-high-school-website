@@ -1,4 +1,4 @@
-/* Renders the Co-curricular page from a CMS-friendly content object. */
+/* CMS-friendly renderer for the Co-curricular page. */
 (function () {
   "use strict";
   var content = window.KAKOOLA_COCURRICULAR_CONTENT || {};
@@ -8,46 +8,27 @@
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
     });
   };
-  var intro = byId("cocurricular-intro");
-  if (intro) intro.textContent = content.intro || "";
-
-  var activityRoot = byId("cocurricular-activities");
-  if (activityRoot) {
-    var activities = Array.isArray(content.activities) ? content.activities : [];
-    activityRoot.innerHTML = activities.length ? activities.map(function (item, index) {
-      var items = Array.isArray(item.items) ? item.items : [];
-      var image = item.image ? '<img src="' + safe(item.image) + '" alt="' + safe(item.imageAlt || item.title) + '" loading="lazy" decoding="async">' : "";
-      return '<article class="cocurricular-card">' +
-        '<div class="cocurricular-card-media">' + image + '<span class="cocurricular-card-number">' + safe(item.accent || String(index + 1).padStart(2, "0")) + '</span></div>' +
-        '<div class="cocurricular-card-body"><h3>' + safe(item.title) + '</h3><p>' + safe(item.description) + '</p>' +
-        (items.length ? '<ul class="cocurricular-tags">' + items.map(function (label) { return '<li>' + safe(label) + '</li>'; }).join("") + '</ul>' : "") +
-        '</div></article>';
-    }).join("") : '<p class="cocurricular-empty">Activity information will be added by the school.</p>';
+  var intro=byId("cocurricular-intro");
+  if(intro) intro.textContent=content.intro || "";
+  var activitiesRoot=byId("cocurricular-activities");
+  if(activitiesRoot){
+    activitiesRoot.innerHTML=(content.activities || []).map(function(item){
+      var chips=(item.items || []).map(function(x){return "<li>"+safe(x)+"</li>";}).join("");
+      var image=item.image?'<div class="sw-col"><div class="sw-el sw-e-image"><figure class="sw-figure"><img class="sw-img" src="'+safe(item.image)+'" alt="'+safe(item.imageAlt || item.title)+'" loading="lazy" decoding="async"></figure></div></div>':"";
+      return '<div class="sw-row sw-gap-md sw-va-start">'+image+'<div class="sw-col"><div class="sw-el sw-e-heading"><h3 class="sw-h sw-h3">'+safe(item.title)+'</h3></div><div class="sw-el sw-e-text"><div class="sw-rich"><p>'+safe(item.description)+'</p>'+(chips?'<ul>'+chips+'</ul>':"")+'</div></div></div></div>';
+    }).join("") || "<p>Activity information will be added here.</p>";
   }
-
-  var subjectsRoot = byId("cocurricular-subjects");
-  if (subjectsRoot) {
-    var subjects = Array.isArray(content.subjects) ? content.subjects : [];
-    subjectsRoot.innerHTML = subjects.length
-      ? '<ul class="cocurricular-subject-list">' + subjects.map(function (subject) {
-          var name = typeof subject === "string" ? subject : subject.name;
-          var group = typeof subject === "string" ? "" : subject.category;
-          return '<li><span>' + safe(name) + '</span>' + (group ? '<small>' + safe(group) + '</small>' : '') + '</li>';
-        }).join("") + '</ul>'
-      : '<div class="cocurricular-empty-panel"><span class="cocurricular-empty-mark" aria-hidden="true">＋</span><div><h3>Subject list being updated</h3><p>The school’s confirmed subject list will appear here. Please contact the office if you need current subject guidance.</p></div></div>';
+  var subjectsRoot=byId("cocurricular-subjects");
+  if(subjectsRoot){
+    var subjects=content.subjects || [];
+    subjectsRoot.innerHTML='<div class="sw-row sw-gap-md sw-va-start">'+subjects.map(function(subject){
+      return '<div class="sw-col"><div class="sw-el sw-e-heading"><h3 class="sw-h sw-h3">'+safe(subject.name || subject)+'</h3></div><div class="sw-el sw-e-text"><div class="sw-rich"><p>'+(subject.category?safe(subject.category):"Subject details")+'</p></div></div></div>';
+    }).join("")+'</div>';
   }
-
-  var combinationsRoot = byId("cocurricular-combinations");
-  if (combinationsRoot) {
-    var combinations = Array.isArray(content.combinations) ? content.combinations : [];
-    combinationsRoot.innerHTML = combinations.length
-      ? combinations.map(function (combo, index) {
-          var subjects = Array.isArray(combo.subjects) ? combo.subjects : [];
-          return '<article class="cocurricular-combination-card"><span class="cocurricular-combination-index">' + String(index + 1).padStart(2, "0") + '</span><h3>' + safe(combo.name) + '</h3>' +
-            (combo.description ? '<p>' + safe(combo.description) + '</p>' : '') +
-            (subjects.length ? '<ul>' + subjects.map(function (subject) { return '<li>' + safe(subject) + '</li>'; }).join("") + '</ul>' : '') +
-            (combo.level ? '<small>' + safe(combo.level) + '</small>' : '') + '</article>';
-        }).join("")
-      : '<div class="cocurricular-empty-panel cocurricular-combinations-empty"><span class="cocurricular-empty-mark" aria-hidden="true">↗</span><div><h3>Combinations coming soon</h3><p>We’ll publish the available combinations here after they have been verified by the academic office.</p></div></div>';
+  var combinationsRoot=byId("cocurricular-combinations");
+  if(combinationsRoot){
+    combinationsRoot.innerHTML='<div class="sw-row sw-gap-md sw-va-start">'+(content.combinations || []).map(function(combo){
+      return '<div class="sw-col"><div class="sw-el sw-e-heading"><h3 class="sw-h sw-h3">'+safe(combo.name)+'</h3></div><div class="sw-el sw-e-text"><div class="sw-rich"><p>'+safe(combo.description || "")+'</p><p><strong>Subjects:</strong> '+(combo.subjects || []).map(safe).join(" · ")+'</p><p><em>'+safe(combo.level || "Placeholder — confirm with school")+'</em></p></div></div></div>';
+    }).join("")+'</div>';
   }
 })();
