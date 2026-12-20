@@ -230,36 +230,3 @@
   .legal-page .sw-section{padding-top:21px;padding-bottom:21px}
   .legal-page .sw-section.sw-first{padding-top:36px;padding-bottom:30px}
 }
-
-
-/* Co-curricular page: restore Ashlit's intended column layouts for CMS-rendered content. */
-#cocurricular-activities > .sw-row{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  align-items:center;
-}
-#cocurricular-activities > .sw-row > .sw-col{
-  grid-column:span 1;
-}
-#cocurricular-subjects > .sw-row{
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  row-gap:28px;
-}
-#cocurricular-subjects > .sw-row > .sw-col{
-  grid-column:span 1;
-}
-#cocurricular-combinations > .sw-row{
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  row-gap:28px;
-}
-#cocurricular-combinations > .sw-row > .sw-col{
-  grid-column:span 1;
-}
-@media(max-width:991px){
-  #cocurricular-subjects > .sw-row{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #cocurricular-combinations > .sw-row{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:767px){
-  #cocurricular-activities > .sw-row{grid-template-columns:1fr}
-  #cocurricular-subjects > .sw-row,
-  #cocurricular-combinations > .sw-row{grid-template-columns:1fr}
-}
