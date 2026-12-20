@@ -401,3 +401,15 @@ a.sw-gal-item:hover img{transform:scale(1.05)}
 #blog-post .latest-post-card-action{font-size:var(--type-sm);font-weight:600;color:var(--c-primary)}
 #blog-post .latest-post-empty{color:var(--c-muted);font-size:var(--type-sm)}
 #blog-post .sw-socials button.sw-social{cursor:pointer;border:0;font:inherit}
+
+/* Blog sidebar and complete archive */
+#blog-post .latest-post-card{gap:0}
+#blog-post .latest-post-card-title{display:block}
+.blog-archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.blog-archive-grid .archive-card{display:flex;flex-direction:column;min-width:0;height:100%;overflow:hidden;color:var(--c-text);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.blog-archive-grid .archive-card:hover{transform:translateY(-3px);box-shadow:var(--sh-md);text-decoration:none}
+.blog-archive-grid .archive-card .sw-card-media img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.blog-archive-grid .archive-card .sw-card-body{flex:1}
+.blog-archive-grid .archive-card-date{display:block;margin-top:8px;color:var(--c-muted);font-size:var(--type-sm)}
+@media(max-width:991px){.blog-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}}
+@media(max-width:767px){.blog-archive-grid{grid-template-columns:1fr;gap:20px}}
