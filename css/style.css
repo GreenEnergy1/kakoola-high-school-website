@@ -1055,11 +1055,9 @@ body.download-preview-open{overflow:hidden}
 }
 
 
-/* Give the School Events section title clear hierarchy over individual event titles. */
-#events > .sw-container > .sw-row:first-child .sw-e-heading{
-  margin-bottom:10px;
-}
-#events > .sw-container > .sw-row:first-child .sw-e-heading .sw-h{
+/* Consistent editorial treatment for section-level headings across the site.
+   Only the first row's h2 is styled; card, event and subsection headings stay distinct. */
+.sw-section > .sw-container > .sw-row:first-child .sw-e-heading .sw-h.sw-h2{
   position:relative;
   display:inline-block;
   margin:0;
@@ -1070,7 +1068,10 @@ body.download-preview-open{overflow:hidden}
   line-height:1.12;
   letter-spacing:-.04em;
 }
-#events > .sw-container > .sw-row:first-child .sw-e-heading .sw-h::after{
+.sw-section > .sw-container > .sw-row:first-child .sw-e-heading:has(.sw-h.sw-h2){
+  margin-bottom:10px;
+}
+.sw-section > .sw-container > .sw-row:first-child .sw-e-heading .sw-h.sw-h2::after{
   content:"";
   position:absolute;
   left:0;
@@ -1080,13 +1081,8 @@ body.download-preview-open{overflow:hidden}
   border-radius:999px;
   background:var(--c-primary);
 }
-#events > .sw-container > .sw-row:not(:first-child) .sw-e-heading .sw-h{
-  font-size:var(--type-lg);
-  font-weight:700;
-  letter-spacing:-.02em;
-}
 @media(max-width:767px){
-  #events > .sw-container > .sw-row:first-child .sw-e-heading .sw-h{
+  .sw-section > .sw-container > .sw-row:first-child .sw-e-heading .sw-h.sw-h2{
     font-size:clamp(1.65rem,7vw,2rem);
   }
 }
