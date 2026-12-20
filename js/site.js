@@ -38,12 +38,12 @@
     };
     if (burger) burger.addEventListener('click', function () { setOpen(!header.classList.contains('sw-nav-open')); });
     backdrop.addEventListener('click', function () { setOpen(false); });
-    $('.sw-nav a', header).forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    $$('.sw-nav a', header).forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
     doc.addEventListener('keydown', function (e) {
       if (!header.classList.contains('sw-nav-open')) return;
       if (e.key === 'Escape') { setOpen(false); return; }
       if (e.key === 'Tab' && nav) {
-        var focusable = $('.sw-nav a, .sw-nav button, .sw-burger', header).filter(function (el) {
+        var focusable = $$('.sw-nav a, .sw-nav button, .sw-burger', header).filter(function (el) {
           return !el.hasAttribute('disabled') && el.offsetParent !== null;
         });
         if (!focusable.length) return;
