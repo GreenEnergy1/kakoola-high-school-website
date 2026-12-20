@@ -9,7 +9,7 @@
   function safeUrl(value) {
     if (typeof value !== 'string') return '';
     var url = value.trim();
-    return /^(https?:\\/\\/|\\/|\\.\\/|\\.\\.\\/)/i.test(url) && !/^\\/\\//.test(url) ? url : '';
+    return url.indexOf('https://') === 0 || url.indexOf('http://') === 0 || (url.charAt(0) === '/' && url.charAt(1) !== '/') || url.indexOf('./') === 0 || url.indexOf('../') === 0 ? url : '';
   }
   function addText(parent, tagName, className, value) {
     var node = document.createElement(tagName);
