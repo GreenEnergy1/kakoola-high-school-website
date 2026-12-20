@@ -137,6 +137,7 @@ def staff():
     # Public directory fields only. Never expose contact details or account credentials.
     try:
         return jsonify({"ok": True, "data": query_all("""SELECT s.staff_id,s.s_name,s.s_photo_url,
+            COALESCE(s.is_administrator,0) AS is_administrator,
             CASE WHEN COALESCE(s.is_administrator,0)=1
                  THEN COALESCE(a.role,'School Administration')
                  ELSE 'Teaching Staff' END AS staff_role
