@@ -1053,3 +1053,40 @@ body.download-preview-open{overflow:hidden}
     outline-offset:3px;
   }
 }
+
+
+/* Give the School Events section title clear hierarchy over individual event titles. */
+#events > .sw-container > .sw-row:first-child .sw-e-heading{
+  margin-bottom:10px;
+}
+#events > .sw-container > .sw-row:first-child .sw-e-heading .sw-h{
+  position:relative;
+  display:inline-block;
+  margin:0;
+  padding-bottom:13px;
+  color:var(--c-heading);
+  font-size:var(--type-xl);
+  font-weight:850;
+  line-height:1.12;
+  letter-spacing:-.04em;
+}
+#events > .sw-container > .sw-row:first-child .sw-e-heading .sw-h::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:54px;
+  height:4px;
+  border-radius:999px;
+  background:var(--c-primary);
+}
+#events > .sw-container > .sw-row:not(:first-child) .sw-e-heading .sw-h{
+  font-size:var(--type-lg);
+  font-weight:700;
+  letter-spacing:-.02em;
+}
+@media(max-width:767px){
+  #events > .sw-container > .sw-row:first-child .sw-e-heading .sw-h{
+    font-size:clamp(1.65rem,7vw,2rem);
+  }
+}
