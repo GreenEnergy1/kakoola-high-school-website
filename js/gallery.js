@@ -135,10 +135,14 @@
       showMessage(galleries[0], 'Gallery photos will appear here soon.');
       return;
     }
-    var midpoint = Math.ceil(items.length / galleries.length);
+    // Keep the first masonry block capped at 12 images. Every remaining
+    // image flows into the second block in API order, with no duplication.
+    var firstGalleryLimit = 12;
     galleries.forEach(function (gallery, galleryIndex) {
-      var start = galleryIndex * midpoint;
-      var end = Math.min(start + midpoint, items.length);
+      var start = galleryIndex === 0 ? 0 : firstGalleryLimit;
+      var end = galleryIndex === 0
+        ? Math.min(firstGalleryLimit, items.length)
+        : items.length;
       for (var i = start; i < end; i++) {
         var node = makeGalleryItem(items[i], i);
         if (node) gallery.appendChild(node);
