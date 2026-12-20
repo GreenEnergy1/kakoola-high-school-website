@@ -1091,37 +1091,28 @@ body.download-preview-open{overflow:hidden}
   }
 }
 
-/* Clear current-page state inside the mobile navigation drawer. */
+/* Mobile drawer active link: warm, understated emphasis matching the school's palette. */
 @media(max-width:991px){
   .sw-header .sw-nav a.is-active{
     position:relative;
-    display:flex;
-    align-items:center;
-    min-height:48px;
-    padding-left:18px;
+    padding-left:14px;
+    padding-right:14px;
     color:var(--c-primary);
     background:var(--c-primary-soft);
-    font-weight:800;
-    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c-primary) 18%,transparent);
+    font-weight:700;
+    border-radius:8px;
+    box-shadow:none;
   }
   .sw-header .sw-nav a.is-active::before{
     content:"";
     position:absolute;
-    left:0;
-    top:10px;
-    bottom:10px;
-    width:4px;
-    border-radius:0 4px 4px 0;
+    left:14px;
+    bottom:7px;
+    width:22px;
+    height:2px;
+    border-radius:2px;
     background:var(--c-primary);
+    opacity:.75;
   }
-  .sw-header .sw-nav a.is-active::after{
-    content:"";
-    width:7px;
-    height:7px;
-    margin-left:auto;
-    border-top:2px solid currentColor;
-    border-right:2px solid currentColor;
-    transform:rotate(45deg);
-    opacity:.8;
-  }
+  .sw-header .sw-nav a.is-active::after{content:none}
 }
