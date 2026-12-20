@@ -40,3 +40,12 @@ This is a local development server, not a production deployment. It binds to 127
 ## Cloudflare migration
 
 Keep the /api/v1 request and response contract stable. Reimplement these handlers as Worker routes using D1. The Ashlit pages should only need the API base URL changed. Use private R2 objects and authorised/signed access for applicant reports and protected media.
+
+
+## Local demo staff data
+
+To bring the local directory to 50 records for layout testing, run this from the repository root:
+
+    py database/seeds/seed_demo_staff.py
+
+The script is idempotent and only adds clearly labelled `Demo Staff NN` rows until the table reaches 50 records. Demo rows have no portrait, phone number or email. They are test data, not real Kakoola staff; replace/remove them before production.
