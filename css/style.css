@@ -1020,3 +1020,36 @@ body.download-preview-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .sw-header .sw-nav,.sw-nav-backdrop{transition:none!important}
 }
+
+
+/* Explicit close control inside the mobile navigation drawer. */
+@media(max-width:991px){
+  .sw-header .sw-nav-close{
+    position:absolute;
+    top:20px;
+    right:22px;
+    z-index:2;
+    display:grid;
+    place-items:center;
+    width:44px;
+    height:44px;
+    padding:0;
+    border:1px solid var(--c-border);
+    border-radius:50%;
+    background:var(--c-card);
+    color:var(--c-heading);
+    font-size:30px;
+    line-height:1;
+    cursor:pointer;
+    box-shadow:var(--sh-sm);
+  }
+  .sw-header .sw-nav-close:hover{
+    border-color:var(--c-primary);
+    background:var(--c-primary-soft);
+    color:var(--c-primary);
+  }
+  .sw-header .sw-nav-close:focus-visible{
+    outline:3px solid var(--c-primary);
+    outline-offset:3px;
+  }
+}
