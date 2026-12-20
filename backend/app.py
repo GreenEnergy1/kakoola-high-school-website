@@ -33,6 +33,10 @@ def db_connect():
     db.execute("PRAGMA foreign_keys = ON")
     try:
         yield db
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
     finally:
         db.close()
 
@@ -108,7 +112,7 @@ def blog_post(slug):
 def gallery():
     try:
         return jsonify({"ok": True, "data": query_all("""SELECT img_id,img_caption,img_url,in_slider,updated_at
-            FROM gallery_table ORDER BY in_slider DESC,updated_at DESC""")})
+            FROM gallery_table ORDER BY updated_at DESC,img_id DESC""")})
     except sqlite3.Error:
         app.logger.exception("Gallery query failed")
         return error("The gallery is temporarily unavailable.", 503)
