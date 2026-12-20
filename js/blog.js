@@ -103,11 +103,11 @@
     status.textContent = message;
     status.classList.toggle('is-error', !!isError);
   };
-  var renderSidebar = function (page, items, excludedSlug) {
+  var renderSidebar = function (page, items, excludedSlug, headingText) {
     var sidebar = page.querySelector('.sw-col.sw-bordered');
     if (!sidebar) return;
     var heading = sidebar.querySelector('.sw-e-heading h3, h3');
-    if (heading) heading.textContent = 'Latest posts';
+    if (heading) heading.textContent = headingText || 'Latest posts';
     Array.prototype.slice.call(sidebar.querySelectorAll('.sw-e-text, .sw-e-divider, .latest-post-card, .latest-post-empty')).forEach(function (node) { node.remove(); });
     var latest = newestFirst(items).filter(function (item) {
       return item && item.slug && item.slug !== excludedSlug;
@@ -135,7 +135,9 @@
   var renderListing = function (items) {
     var section = doc.querySelector('.x-stvcxaad7h');
     if (!section) return;
-    items = newestFirst(items).slice(0, 5);
+    var orderedItems = newestFirst(items);
+    renderSidebar(section, orderedItems, '', 'Latest posts');
+    items = orderedItems.slice(0, 5);
     var cards = Array.prototype.slice.call(section.querySelectorAll('.sw-card'));
     if (!items.length) {
       showStatus(section.querySelector('.sw-container') || section, 'New stories will appear here soon.');
@@ -145,8 +147,6 @@
       if (items[index]) setCard(card, items[index]);
       else card.closest('.sw-el') ? card.closest('.sw-el').remove() : card.remove();
     });
-
-    renderSidebar(section, items, '');
 
   };
   var renderArchive = function (items) {
@@ -427,7 +427,7 @@
         if (!payload || !payload.ok || !payload.data) throw new Error('Invalid article response');
         renderPost(payload.data);
         getArticles().then(function (articles) {
-          renderSidebar(section, articles, payload.data.slug || slug);
+          renderSidebar(section, articles, payload.data.slug || slug, 'More stories');
         }).catch(function () {
           renderSidebar(section, [], payload.data.slug || slug);
         });
